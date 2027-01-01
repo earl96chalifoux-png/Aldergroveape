@@ -1,0 +1,19 @@
+{
+  "name": "APEGRV — Aldergrove Ape",
+  "short_name": "APEGRV",
+  "description": "The Aldergrove Ape community, project guide and Solana token dashboard.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#090714",
+  "theme_color": "#090714",
+  "icons": [
+    {
+      "src": "assets/apegrv-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
