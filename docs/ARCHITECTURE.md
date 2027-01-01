@@ -7,6 +7,15 @@
 - Solscan and DexScreener outbound links.
 - No wallet adapter, signing, private-key handling, swaps, custody, or token deployment.
 
+## Hosted AI assistant (first brain service)
+- `worker/src/index.js` is a Cloudflare Worker proxy to the OpenAI Responses API.
+- Provider credentials are read only from the `OPENAI_API_KEY` Worker secret.
+- The frontend endpoint is configured with the `apegrv-ai-endpoint` meta tag; without it, local fallback responses remain available.
+- The Worker validates origin, method, payload size, message count and message length; it restricts roles and applies a fixed project-specific safety prompt.
+- No wallet, signing, transaction, or RPC write tools are exposed to the model.
+- Deployment and secret setup are documented in the root README.
+- Before public promotion, configure Cloudflare rate limiting and provider spending limits.
+
 ## Planned services
 1. Market adapter: add a cached server endpoint if rate limits or CORS require it; preserve provider, fetched-at timestamp, pair address and source URL.
 2. AI service: add a server-side model endpoint. Store credentials only in deployment secrets; never in frontend files. Add prompt-injection defenses, request limits and moderation.
