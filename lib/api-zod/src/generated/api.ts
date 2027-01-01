@@ -71,14 +71,55 @@ export const DeleteOwnCommunityMessageResponse = zod.void()
 
 
 /**
- * Increments a daily aggregate only; it does not store an account, IP address, device identifier, or page path.
- * @summary Record one app view
+ * Increments a daily aggregate only; it does not store an account, IP address, device identifier, or page path. Market simulation events require a signed-in Clerk session.
+ * @summary Record one privacy-preserving event
  */
 export const RecordUsageEventBody = zod.object({
-  "event": zod.enum(['app_view', 'community_open'])
+  "event": zod.enum(['app_view', 'community_open', 'market_simulation'])
 })
 
 export const RecordUsageEventResponse = zod.void()
+
+
+/**
+ * Requires a signed-in Clerk session. Supports up to 10 SOL or 10,000 USDC per quote. Sends only the selected token pair, amount, and slippage to Jupiter. No wallet address or transaction is sent or returned; this route cannot execute a swap.
+ * @summary Request a read-only Solana swap quote
+ */
+export const createMarketQuoteBodyAmountMin = 1;
+export const createMarketQuoteBodyAmountMax = 32;
+
+export const createMarketQuoteBodySlippageBpsDefault = 50;
+export const createMarketQuoteBodySlippageBpsMin = 10;
+export const createMarketQuoteBodySlippageBpsMax = 100;
+
+
+
+export const CreateMarketQuoteBody = zod.object({
+  "inputAsset": zod.enum(['SOL', 'USDC']),
+  "outputAsset": zod.enum(['SOL', 'USDC']),
+  "amount": zod.string().min(createMarketQuoteBodyAmountMin).max(createMarketQuoteBodyAmountMax).describe('Human-readable amount in the selected input asset.'),
+  "slippageBps": zod.int().min(createMarketQuoteBodySlippageBpsMin).max(createMarketQuoteBodySlippageBpsMax).default(createMarketQuoteBodySlippageBpsDefault)
+})
+
+export const CreateMarketQuoteResponse = zod.object({
+  "provider": zod.string(),
+  "quoteAt": zod.coerce.date(),
+  "expiresAt": zod.coerce.date(),
+  "inputAsset": zod.enum(['SOL', 'USDC']),
+  "inputMint": zod.string(),
+  "inputAmount": zod.string(),
+  "outputAsset": zod.enum(['SOL', 'USDC']),
+  "outputMint": zod.string(),
+  "outputAmount": zod.string(),
+  "route": zod.string(),
+  "priceImpactPct": zod.number().nullable(),
+  "slippageBps": zod.int(),
+  "providerFeeBps": zod.int().nullable(),
+  "providerFeeAmount": zod.string().nullable(),
+  "providerFeeMint": zod.string().nullable(),
+  "networkFeeLamports": zod.string().nullable().describe('Always null because no executable transaction is built.'),
+  "executable": zod.literal(false)
+})
 
 
 /**
@@ -141,7 +182,9 @@ export const GetCommanderUsageResponse = zod.object({
   "communityPosts": zod.int(),
   "ownerChatMessages": zod.int(),
   "paymentConfirmations": zod.int(),
-  "paymentFailures": zod.int()
+  "paymentFailures": zod.int(),
+  "marketQuoteRequests": zod.int(),
+  "marketSimulations": zod.int()
 })),
   "totals": zod.object({
   "date": zod.coerce.date(),
@@ -150,7 +193,9 @@ export const GetCommanderUsageResponse = zod.object({
   "communityPosts": zod.int(),
   "ownerChatMessages": zod.int(),
   "paymentConfirmations": zod.int(),
-  "paymentFailures": zod.int()
+  "paymentFailures": zod.int(),
+  "marketQuoteRequests": zod.int(),
+  "marketSimulations": zod.int()
 })
 })
 

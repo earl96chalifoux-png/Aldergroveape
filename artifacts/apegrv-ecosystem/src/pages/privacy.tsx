@@ -34,11 +34,18 @@ export default function PrivacyPage() {
           <section className="privacy-section">
             <p className="eyebrow">03 / USAGE COUNTS</p>
             <h2>Daily totals, not visitor profiles.</h2>
-            <p>The Commander view counts app opens, community-room opens, public posts, owner-guide requests, payment confirmations, and payment failures by day. Those rows contain totals only: no unique-visitor IDs, IP addresses, device IDs, page paths, wallet addresses, individual wallet activity, or message text. Aggregates currently have no automatic expiry.</p>
+            <p>The Commander view counts app opens, community-room opens, public posts, owner-guide requests, payment confirmations, payment failures, market quote requests, and market simulations by day. Those rows contain totals only: no unique-visitor IDs, IP addresses, device IDs, page paths, wallet addresses, individual wallet activity, quote inputs or results, or message text. Aggregates currently have no automatic expiry.</p>
           </section>
 
           <section className="privacy-section">
-            <p className="eyebrow">04 / MEMBER PROFILE & WALLETS</p>
+            <p className="eyebrow">04 / READ-ONLY MARKET QUOTES</p>
+            <h2>Quote fields go to Jupiter.</h2>
+            <p>When you request a SOL/USDC quote, the selected token pair, decimal-string amount, and slippage setting are sent through this app to Jupiter. No wallet address is sent. Individual quote inputs and results are not stored by APEGRV; the Commander view shows only daily aggregate quote-request and simulation counters.</p>
+            <p>A quote is a time-limited, non-executable reference. APEGRV charges no fee in this preview. A local simulation records only its daily aggregate count and quote timestamp in the current page session; no transaction is built, signed, or sent.</p>
+          </section>
+
+          <section className="privacy-section">
+            <p className="eyebrow">05 / MEMBER PROFILE & WALLETS</p>
             <h2>You control what your profile reveals.</h2>
             <p>The member space stores your chosen handle and display name, verified wallet address, network, verification time, and visibility preference. Wallet addresses are hidden publicly by default; only an address you opt in to show appears on your public profile. Wallet proof asks for one ownership-message signature and does not provide custody or wallet control.</p>
             <p>A wallet signature proves control of an address, not a person's identity. No KYC provider is connected, and the app never requests a seed phrase, private key, token approval, or delegated wallet authority.</p>
@@ -47,14 +54,14 @@ export default function PrivacyPage() {
           </section>
 
           <section className="privacy-section">
-            <p className="eyebrow">05 / SIGN-IN & OPERATIONS</p>
+            <p className="eyebrow">06 / SIGN-IN & OPERATIONS</p>
             <h2>Authentication has its own provider.</h2>
             <p>Clerk handles account sign-in and may process account information needed for authentication. The app does not store email addresses in its project database. It stores the Clerk account ID with a public post and uses the account ID for temporary owner-passphrase rate limits; expired counters are cleared when Commander access is checked.</p>
             <p>Replit and Clerk may process connection or authentication data under their own service policies. The app's request logs include method, path, and response status, not request bodies. Clerk's development SDK may collect telemetry in development.</p>
           </section>
 
           <section className="privacy-section">
-            <p className="eyebrow">06 / CONTROLS & LIMITS</p>
+            <p className="eyebrow">07 / CONTROLS & LIMITS</p>
             <h2>Human control stays with the owner.</h2>
             <p>Authors can remove their own public messages, and the owner can moderate any post. The owner guide cannot publish announcements, deploy changes, change access, connect a wallet, mint tokens or NFTs, or move funds. A member must approve each SOL transfer in their own wallet; the app does not take temporary control.</p>
             <p>Current public areas are not gated by membership, and no paid-service benefits are defined here. This prototype does not provide account export or account deletion controls. Review the project's actual legal, privacy, and payment obligations before public launch; this page does not guarantee compliance.</p>

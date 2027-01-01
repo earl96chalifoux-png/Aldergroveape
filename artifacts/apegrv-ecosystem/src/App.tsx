@@ -266,6 +266,7 @@ function HomePage() {
             ['Ecosystem', '#ecosystem'],
             ['APE AI guide', '#terminal'],
             ['Token data', '#token'],
+            ['Market desk', '/market'],
             ['Art Vault', '#studio'],
             ['Community room', '/community'],
             ['Membership', '/membership'],

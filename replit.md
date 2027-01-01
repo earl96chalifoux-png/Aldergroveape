@@ -27,7 +27,7 @@ A mobile-installable community hub and owner cockpit for the Aldergrove Ape (APE
 ## Where things live
 
 - `artifacts/apegrv-ecosystem/` — public landing page, community room, membership/profile pages, Commander PWA, privacy notes, artwork, manifest, and service worker
-- `artifacts/api-server/src/routes/` — profiles, wallet proofs, SOL membership payments, public messages, aggregate usage, owner session, moderation, and local owner guide
+- `artifacts/api-server/src/routes/` — profiles, wallet proofs, SOL membership payments, read-only market quotes, public messages, aggregate usage, owner session, moderation, and local owner guide
 - `lib/api-spec/openapi.yaml` — source API contract; regenerate clients with the codegen command above
 - `lib/db/src/schema/` — community messages, daily aggregates, wallet challenges/links, memberships, payment quotes/receipts, and short-lived owner login attempts
 - `imports/aldergrove-ape-repo/` — preserved GitHub source snapshot and original project documentation
@@ -36,7 +36,7 @@ A mobile-installable community hub and owner cockpit for the Aldergrove Ape (APE
 ## Architecture decisions
 
 - Community messages are public, require a Clerk sign-in to post, and keep a private Clerk account ID only to support author deletion and per-account throttling.
-- Usage analytics store daily event totals only, including membership payment confirmations and failures; they do not store IP addresses, device IDs, page paths, wallet addresses, individual payment activity, or message content.
+- Usage analytics store daily event totals only, including membership payment confirmations/failures and market quote/simulation counts; they do not store IP addresses, device IDs, page paths, wallet addresses, individual payment activity, quote inputs/results, or message content.
 - Member profiles store a public alias and display name. Wallet addresses are proven with a single-use, five-minute message challenge and hidden from public profiles unless the member opts in. The app never stores wallet secrets or delegated authority.
 - A member can explicitly approve one direct SOL transfer for a 30-day membership. The API quotes US$9.99 from Coinbase's public SOL/USD spot price, requires a finalized on-chain transfer to the configured regular wallet recipient, checks the exact amount and quote memo, and rejects reused transaction signatures. Quotes last five minutes; every renewal is manual.
 - Development checkout is configured for Solana devnet only; devnet SOL has no monetary value. Production payment support stays fail-closed unless the production environment explicitly configures `SOLANA_NETWORK=mainnet-beta`, `SOLANA_PAYMENT_RECEIVER`, `SOLANA_PAYMENTS_ENABLED=true`, and a mainnet `SOLANA_RPC_URL`. If the RPC URL contains credentials, store it in Replit Secrets. No production payment or deployment was performed.
@@ -47,15 +47,16 @@ A mobile-installable community hub and owner cockpit for the Aldergrove Ape (APE
 
 ## Product
 
-- APEGRV project landing page with supplied winter artwork, a read-only market snapshot for the project-supplied Solana mint, a local FAQ, and an Art Vault roadmap placeholder.
+- APEGRV project landing page with supplied winter artwork, a read-only market snapshot for the project-supplied Solana mint, a local FAQ, and an Art Vault roadmap placeholder. Signed-in members can use a Jupiter SOL/USDC quote and simulation-only preview; it does not create or submit transactions.
 - Public community room: anyone can read; signed-in members can post under a chosen public alias and remove their own posts.
 - Member space: public alias, non-custodial Solana/Ethereum/Base/Polygon wallet proof, hidden-by-default address visibility, public profile, and explicit SOL-only 30-day membership checkout.
-- Owner Commander: aggregate daily app usage and payment totals, owner-only local guide, and manual removal of public posts. It does not expose wallet addresses or unrelated wallet activity.
+- Owner Commander: aggregate daily app usage, payment totals, and market quote/simulation counts, owner-only local guide, and manual removal of public posts. It does not expose wallet addresses, individual quote inputs/results, or unrelated wallet activity.
 - The PWA manifest includes Community and Commander shortcuts for phone home screens after the app is published.
 
 ## User preferences
 
 - Keep wallets non-custodial. Never request or expose seed phrases or private keys; do not request token approvals or delegated authority.
+- Market Desk is limited to read-only SOL/USDC quotes and local simulations. It sends the selected pair, amount, and slippage to Jupiter, stores no individual quote data, and never creates, signs, or submits a transaction.
 - The only enabled payment action is a member-initiated, explicitly approved SOL membership transfer. Do not add autonomous financial activity or claim devnet transfers are real payments.
 - Do not enable token purchases, NFT minting, treasury custody, profit-sharing, or autonomous financial transactions.
 - Keep human approval for deployments, payments, minting, treasury changes, access-control changes, and public announcements.

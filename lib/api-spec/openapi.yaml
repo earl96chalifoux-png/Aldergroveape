@@ -16,6 +16,8 @@ tags:
     description: Passphrase-gated owner tools
   - name: analytics
     description: Privacy-preserving aggregate usage counts
+  - name: market
+    description: Read-only Solana market quotes and previews
   - name: profiles
     description: Member profiles and non-custodial wallet links
   - name: payments
@@ -58,6 +60,10 @@ paths:
             schema:
               $ref: "#/components/schemas/CreateCommunityMessage"
       responses:
+        "400":
+          description: Invalid token pair, amount, or slippage setting
+        "401":
+          description: Signed-in Clerk session required
         "201":
           description: Message created
           content:
@@ -79,8 +85,8 @@ paths:
     post:
       operationId: recordUsageEvent
       tags: [analytics]
-      summary: Record one app view
-      description: Increments a daily aggregate only; it does not store an account, IP address, device identifier, or page path.
+      summary: Record one privacy-preserving event
+      description: Increments a daily aggregate only; it does not store an account, IP address, device identifier, or page path. Market simulation events require a signed-in Clerk session.
       requestBody:
         required: true
         content:
@@ -90,6 +96,29 @@ paths:
       responses:
         "204":
           description: Aggregate updated
+  /market/quotes:
+    post:
+      operationId: createMarketQuote
+      tags: [market]
+      summary: Request a read-only Solana swap quote
+      description: Requires a signed-in Clerk session. Supports up to 10 SOL or 10,000 USDC per quote. Sends only the selected token pair, amount, and slippage to Jupiter. No wallet address or transaction is sent or returned; this route cannot execute a swap.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MarketQuoteInput"
+      responses:
+        "200":
+          description: Non-executable, non-persisted market quote
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MarketQuote"
+        "429":
+          description: Quote provider rate limit reached
+        "503":
+          description: Quote provider unavailable
   /commander/session:
     get:
       operationId: getCommanderSession
@@ -479,8 +508,71 @@ components:
       properties:
         event:
           type: string
-          enum: [app_view, community_open]
+          enum: [app_view, community_open, market_simulation]
       required: [event]
+    MarketAsset:
+      type: string
+      enum: [SOL, USDC]
+    MarketQuoteInput:
+      type: object
+      properties:
+        inputAsset:
+          $ref: "#/components/schemas/MarketAsset"
+        outputAsset:
+          $ref: "#/components/schemas/MarketAsset"
+        amount:
+          type: string
+          minLength: 1
+          maxLength: 32
+          description: Human-readable amount in the selected input asset.
+        slippageBps:
+          type: integer
+          minimum: 10
+          maximum: 100
+          default: 50
+      required: [inputAsset, outputAsset, amount, slippageBps]
+    MarketQuote:
+      type: object
+      properties:
+        provider:
+          type: string
+        quoteAt:
+          type: string
+          format: date-time
+        expiresAt:
+          type: string
+          format: date-time
+        inputAsset:
+          $ref: "#/components/schemas/MarketAsset"
+        inputMint:
+          type: string
+        inputAmount:
+          type: string
+        outputAsset:
+          $ref: "#/components/schemas/MarketAsset"
+        outputMint:
+          type: string
+        outputAmount:
+          type: string
+        route:
+          type: string
+        priceImpactPct:
+          type: ["number", "null"]
+        slippageBps:
+          type: integer
+        providerFeeBps:
+          type: ["integer", "null"]
+        providerFeeAmount:
+          type: ["string", "null"]
+        providerFeeMint:
+          type: ["string", "null"]
+        networkFeeLamports:
+          type: ["string", "null"]
+          description: Always null because no executable transaction is built.
+        executable:
+          type: boolean
+          const: false
+      required: [provider, quoteAt, expiresAt, inputAsset, inputMint, inputAmount, outputAsset, outputMint, outputAmount, route, priceImpactPct, slippageBps, providerFeeBps, providerFeeAmount, providerFeeMint, networkFeeLamports, executable]
     UsageDay:
       type: object
       properties:
@@ -499,7 +591,11 @@ components:
           type: integer
         paymentFailures:
           type: integer
-      required: [date, appViews, communityOpens, communityPosts, ownerChatMessages, paymentConfirmations, paymentFailures]
+        marketQuoteRequests:
+          type: integer
+        marketSimulations:
+          type: integer
+      required: [date, appViews, communityOpens, communityPosts, ownerChatMessages, paymentConfirmations, paymentFailures, marketQuoteRequests, marketSimulations]
     UsageSummary:
       type: object
       properties:

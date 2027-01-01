@@ -14,4 +14,6 @@ export interface UsageDay {
   ownerChatMessages: number;
   paymentConfirmations: number;
   paymentFailures: number;
+  marketQuoteRequests: number;
+  marketSimulations: number;
 }

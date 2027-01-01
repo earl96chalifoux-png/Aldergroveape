@@ -34,6 +34,8 @@ import type {
   CreateCommunityMessage,
   GetCommanderUsageParams,
   HealthStatus,
+  MarketQuote,
+  MarketQuoteInput,
   MemberProfile,
   MemberProfileInput,
   MemberWallet,
@@ -344,7 +346,7 @@ export const createCommunityMessage = async (createCommunityMessageBody: CreateC
 
 export const getCreateCommunityMessageMutationKey = () => ['createCommunityMessage'] as const;
 
-export const getCreateCommunityMessageMutationOptions = <TError = ErrorType<unknown>,
+export const getCreateCommunityMessageMutationOptions = <TError = ErrorType<void>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createCommunityMessage>>, TError,CreateCommunityMessageMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
 ): UseMutationOptions<Awaited<ReturnType<typeof createCommunityMessage>>, TError,CreateCommunityMessageMutationVariables, TContext> => {
 
@@ -373,14 +375,14 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type CreateCommunityMessageMutationResult = NonNullable<Awaited<ReturnType<typeof createCommunityMessage>>>
     export type CreateCommunityMessageMutationBody = BodyType<CreateCommunityMessage>
-    export type CreateCommunityMessageMutationError = ErrorType<unknown>
+    export type CreateCommunityMessageMutationError = ErrorType<void>
     export type CreateCommunityMessageMutationVariables = {data: BodyType<CreateCommunityMessage>}
 
     /**
  * Requires a signed-in Clerk session. Messages are public and stored until removed.
  * @summary Post a public community message
  */
-export const useCreateCommunityMessage = <TError = ErrorType<unknown>,
+export const useCreateCommunityMessage = <TError = ErrorType<void>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createCommunityMessage>>, TError,CreateCommunityMessageMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof createCommunityMessage>>,
@@ -476,8 +478,8 @@ export const getRecordUsageEventUrl = () => {
 }
 
 /**
- * Increments a daily aggregate only; it does not store an account, IP address, device identifier, or page path.
- * @summary Record one app view
+ * Increments a daily aggregate only; it does not store an account, IP address, device identifier, or page path. Market simulation events require a signed-in Clerk session.
+ * @summary Record one privacy-preserving event
  */
 export const recordUsageEvent = async (usageEvent: UsageEvent, options?: Parameters<typeof customFetch>[1]): Promise<void> => {
 
@@ -529,8 +531,8 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
     export type RecordUsageEventMutationVariables = {data: BodyType<UsageEvent>}
 
     /**
- * Increments a daily aggregate only; it does not store an account, IP address, device identifier, or page path.
- * @summary Record one app view
+ * Increments a daily aggregate only; it does not store an account, IP address, device identifier, or page path. Market simulation events require a signed-in Clerk session.
+ * @summary Record one privacy-preserving event
  */
 export const useRecordUsageEvent = <TError = ErrorType<unknown>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof recordUsageEvent>>, TError,RecordUsageEventMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
@@ -541,6 +543,82 @@ export const useRecordUsageEvent = <TError = ErrorType<unknown>,
         TContext
       > => {
       return useMutation(getRecordUsageEventMutationOptions(options), queryClient);
+    }
+
+export const getCreateMarketQuoteUrl = () => {
+
+
+
+
+  return `/api/market/quotes`
+}
+
+/**
+ * Requires a signed-in Clerk session. Supports up to 10 SOL or 10,000 USDC per quote. Sends only the selected token pair, amount, and slippage to Jupiter. No wallet address or transaction is sent or returned; this route cannot execute a swap.
+ * @summary Request a read-only Solana swap quote
+ */
+export const createMarketQuote = async (marketQuoteInput: MarketQuoteInput, options?: Parameters<typeof customFetch>[1]): Promise<MarketQuote> => {
+
+  return customFetch<MarketQuote>(getCreateMarketQuoteUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(marketQuoteInput)
+  }
+);}
+
+
+
+
+
+export const getCreateMarketQuoteMutationKey = () => ['createMarketQuote'] as const;
+
+export const getCreateMarketQuoteMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createMarketQuote>>, TError,CreateMarketQuoteMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof createMarketQuote>>, TError,CreateMarketQuoteMutationVariables, TContext> => {
+
+const mutationKey = getCreateMarketQuoteMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createMarketQuote>>, CreateMarketQuoteMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  createMarketQuote(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CreateMarketQuoteMutationResult = NonNullable<Awaited<ReturnType<typeof createMarketQuote>>>
+    export type CreateMarketQuoteMutationBody = BodyType<MarketQuoteInput>
+    export type CreateMarketQuoteMutationError = ErrorType<void>
+    export type CreateMarketQuoteMutationVariables = {data: BodyType<MarketQuoteInput>}
+
+    /**
+ * Requires a signed-in Clerk session. Supports up to 10 SOL or 10,000 USDC per quote. Sends only the selected token pair, amount, and slippage to Jupiter. No wallet address or transaction is sent or returned; this route cannot execute a swap.
+ * @summary Request a read-only Solana swap quote
+ */
+export const useCreateMarketQuote = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createMarketQuote>>, TError,CreateMarketQuoteMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof createMarketQuote>>,
+        TError,
+        CreateMarketQuoteMutationVariables,
+        TContext
+      > => {
+      return useMutation(getCreateMarketQuoteMutationOptions(options), queryClient);
     }
 
 export const getGetCommanderSessionUrl = () => {

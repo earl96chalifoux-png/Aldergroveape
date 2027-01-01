@@ -6,6 +6,7 @@ import commanderRouter from "./commander";
 import membersRouter from "./members";
 import walletsRouter from "./wallets";
 import solPaymentsRouter from "./sol-payments";
+import marketQuotesRouter from "./market-quotes";
 
 const router: IRouter = Router();
 
@@ -16,5 +17,6 @@ router.use(commanderRouter);
 router.use(membersRouter);
 router.use(walletsRouter);
 router.use(solPaymentsRouter);
+router.use(marketQuotesRouter);
 
 export default router;

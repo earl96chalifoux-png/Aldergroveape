@@ -45,10 +45,63 @@ export type UsageEventEvent = typeof UsageEventEvent[keyof typeof UsageEventEven
 export const UsageEventEvent = {
   app_view: 'app_view',
   community_open: 'community_open',
+  market_simulation: 'market_simulation',
 } as const;
 
 export interface UsageEvent {
   event: UsageEventEvent;
+}
+
+export type MarketAsset = typeof MarketAsset[keyof typeof MarketAsset];
+
+
+export const MarketAsset = {
+  SOL: 'SOL',
+  USDC: 'USDC',
+} as const;
+
+export interface MarketQuoteInput {
+  inputAsset: MarketAsset;
+  outputAsset: MarketAsset;
+  /**
+     * Human-readable amount in the selected input asset.
+     * @minLength 1
+     * @maxLength 32
+     */
+  amount: string;
+  /**
+     * @minimum 10
+     * @maximum 100
+     */
+  slippageBps: number;
+}
+
+export interface MarketQuote {
+  provider: string;
+  quoteAt: string;
+  expiresAt: string;
+  inputAsset: MarketAsset;
+  inputMint: string;
+  inputAmount: string;
+  outputAsset: MarketAsset;
+  outputMint: string;
+  outputAmount: string;
+  route: string;
+  /** @nullable */
+  priceImpactPct: number | null;
+  slippageBps: number;
+  /** @nullable */
+  providerFeeBps: number | null;
+  /** @nullable */
+  providerFeeAmount: string | null;
+  /** @nullable */
+  providerFeeMint: string | null;
+  /**
+     * Always null because no executable transaction is built.
+     * @nullable
+     */
+  networkFeeLamports: string | null;
+  executable: false;
 }
 
 export interface UsageDay {
@@ -59,6 +112,8 @@ export interface UsageDay {
   ownerChatMessages: number;
   paymentConfirmations: number;
   paymentFailures: number;
+  marketQuoteRequests: number;
+  marketSimulations: number;
 }
 
 export interface UsageSummary {

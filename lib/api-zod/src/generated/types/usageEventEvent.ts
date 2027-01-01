@@ -12,4 +12,5 @@ export type UsageEventEvent = typeof UsageEventEvent[keyof typeof UsageEventEven
 export const UsageEventEvent = {
   app_view: 'app_view',
   community_open: 'community_open',
+  market_simulation: 'market_simulation',
 } as const;

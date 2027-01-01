@@ -183,6 +183,8 @@ router.get("/commander/usage", requireClerkUser, requireOwnerSession, async (req
       ownerChatMessages: row?.ownerChatMessages ?? 0,
       paymentConfirmations: row?.paymentConfirmations ?? 0,
       paymentFailures: row?.paymentFailures ?? 0,
+      marketQuoteRequests: row?.marketQuoteRequests ?? 0,
+      marketSimulations: row?.marketSimulations ?? 0,
     };
   });
   const totals = records.reduce(
@@ -194,6 +196,8 @@ router.get("/commander/usage", requireClerkUser, requireOwnerSession, async (req
       ownerChatMessages: total.ownerChatMessages + row.ownerChatMessages,
       paymentConfirmations: total.paymentConfirmations + row.paymentConfirmations,
       paymentFailures: total.paymentFailures + row.paymentFailures,
+      marketQuoteRequests: total.marketQuoteRequests + row.marketQuoteRequests,
+      marketSimulations: total.marketSimulations + row.marketSimulations,
     }),
     {
       date: today,
@@ -203,6 +207,8 @@ router.get("/commander/usage", requireClerkUser, requireOwnerSession, async (req
       ownerChatMessages: 0,
       paymentConfirmations: 0,
       paymentFailures: 0,
+      marketQuoteRequests: 0,
+      marketSimulations: 0,
     },
   );
 

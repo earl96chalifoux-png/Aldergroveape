@@ -8,7 +8,9 @@ export type UsageCounter =
   | "communityPosts"
   | "ownerChatMessages"
   | "paymentConfirmations"
-  | "paymentFailures";
+  | "paymentFailures"
+  | "marketQuoteRequests"
+  | "marketSimulations";
 
 export function utcDay(now = new Date()): string {
   return now.toISOString().slice(0, 10);

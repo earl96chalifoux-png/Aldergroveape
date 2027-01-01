@@ -9,6 +9,8 @@ export const dailyUsageTable = pgTable("apegrv_daily_usage", {
   ownerChatMessages: integer("owner_chat_messages").notNull().default(0),
   paymentConfirmations: integer("payment_confirmations").notNull().default(0),
   paymentFailures: integer("payment_failures").notNull().default(0),
+  marketQuoteRequests: integer("market_quote_requests").notNull().default(0),
+  marketSimulations: integer("market_simulations").notNull().default(0),
 });
 
 export const insertDailyUsageSchema = createInsertSchema(dailyUsageTable);
