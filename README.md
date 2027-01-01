@@ -6,7 +6,10 @@ A dark, purple-and-neon starter hub for the Aldergrove Ape community, inspired b
 
 - Responsive project landing page
 - Ecosystem overview cards
-- Local, rule-based APE AI demo (no external AI/API connection)
+- Project-grounded local APE AI guide (no external AI/API connection or API key required)
+- Read-only live market snapshot using the public DexScreener token-pairs endpoint
+- Liquidity-ranked Solana pair selection, 24h change/volume, price and FDV display
+- Manual refresh and provider/source link; clear unavailable-data and risk states
 - Token transparency panel with an explicit unverified-mint placeholder
 - Mobile navigation and prompt chips
 - No wallet connection, transaction signing, trading, or custody functionality
