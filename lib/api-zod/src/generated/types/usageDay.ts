@@ -12,4 +12,6 @@ export interface UsageDay {
   communityOpens: number;
   communityPosts: number;
   ownerChatMessages: number;
+  paymentConfirmations: number;
+  paymentFailures: number;
 }

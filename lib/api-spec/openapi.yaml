@@ -16,6 +16,10 @@ tags:
     description: Passphrase-gated owner tools
   - name: analytics
     description: Privacy-preserving aggregate usage counts
+  - name: profiles
+    description: Member profiles and non-custodial wallet links
+  - name: payments
+    description: User-approved SOL membership payments
 paths:
   /healthz:
     get:
@@ -189,10 +193,231 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/CommanderChatResponse"
+  /profiles/me:
+    get:
+      operationId: getMyMemberProfile
+      tags: [profiles]
+      summary: Read the signed-in member profile
+      description: Requires a signed-in Clerk session. Does not return email or personal identity details.
+      responses:
+        "200":
+          description: Member profile, linked wallets, and membership
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MyMemberProfileResponse"
+    put:
+      operationId: upsertMyMemberProfile
+      tags: [profiles]
+      summary: Create or update the member profile
+      description: Requires a signed-in Clerk session. Profile names and handles are public.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MemberProfileInput"
+      responses:
+        "200":
+          description: Saved profile
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MemberProfile"
+  /profiles/{handle}:
+    get:
+      operationId: getPublicMemberProfile
+      tags: [profiles]
+      summary: Read a public member profile
+      parameters:
+        - name: handle
+          in: path
+          required: true
+          schema:
+            type: string
+            minLength: 3
+            maxLength: 24
+      responses:
+        "200":
+          description: Public profile and addresses the member chose to show
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PublicMemberProfile"
+        "404":
+          description: Profile not found
+  /wallets/challenges:
+    post:
+      operationId: createWalletChallenge
+      tags: [profiles]
+      summary: Create a one-time wallet ownership challenge
+      description: Requires a signed-in Clerk session. The member signs a message only; the app never receives keys or transaction authority.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/WalletChallengeInput"
+      responses:
+        "201":
+          description: Challenge message and expiration
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WalletChallenge"
+  /wallets/challenges/{challengeId}/verify:
+    post:
+      operationId: verifyWalletChallenge
+      tags: [profiles]
+      summary: Verify a signed wallet challenge
+      description: Requires a signed-in Clerk session. Challenges are single-use and expire after five minutes.
+      parameters:
+        - name: challengeId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/WalletVerificationInput"
+      responses:
+        "200":
+          description: Verified wallet link
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MemberWallet"
+  /wallets/{walletId}:
+    patch:
+      operationId: updateMemberWallet
+      tags: [profiles]
+      summary: Change public wallet visibility
+      description: Requires a signed-in Clerk session. Addresses are hidden unless the member opts in.
+      parameters:
+        - $ref: "#/components/parameters/WalletId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/WalletVisibilityInput"
+      responses:
+        "200":
+          description: Updated wallet visibility
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MemberWallet"
+    delete:
+      operationId: deleteMemberWallet
+      tags: [profiles]
+      summary: Remove the signed-in member wallet link
+      description: Requires a signed-in Clerk session.
+      parameters:
+        - $ref: "#/components/parameters/WalletId"
+      responses:
+        "204":
+          description: Wallet link removed
+  /payments/sol/config:
+    get:
+      operationId: getSolPaymentConfig
+      tags: [payments]
+      summary: Read SOL checkout availability
+      responses:
+        "200":
+          description: Public SOL network and payment configuration
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SolPaymentConfig"
+  /payments/sol/quotes:
+    post:
+      operationId: createSolPaymentQuote
+      tags: [payments]
+      summary: Create a short-lived SOL membership quote
+      description: Requires a signed-in Clerk session and a verified linked Solana wallet. The quote is for one US$9.99 payment and is valid for five minutes.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SolQuoteInput"
+      responses:
+        "201":
+          description: SOL amount, receiver, network, and quote expiration
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SolPaymentQuote"
+  /payments/sol/payments:
+    post:
+      operationId: submitSolPayment
+      tags: [payments]
+      summary: Submit a wallet-signed payment for verification
+      description: Requires a signed-in Clerk session. Does not grant membership until the server verifies a finalized Solana transaction.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SolPaymentInput"
+      responses:
+        "202":
+          description: Payment verification status
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SolPaymentStatus"
+  /payments/sol/payments/{paymentId}:
+    get:
+      operationId: getSolPaymentStatus
+      tags: [payments]
+      summary: Check a submitted SOL payment
+      description: Requires a signed-in Clerk session. The server verifies and settles the payment idempotently.
+      parameters:
+        - $ref: "#/components/parameters/PaymentId"
+      responses:
+        "200":
+          description: Current payment status
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SolPaymentStatus"
+  /membership/me:
+    get:
+      operationId: getMyMembership
+      tags: [payments]
+      summary: Read the signed-in member entitlement
+      description: Requires a signed-in Clerk session.
+      responses:
+        "200":
+          description: Current membership access
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MembershipStatus"
 components:
   parameters:
     MessageId:
       name: messageId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+    WalletId:
+      name: walletId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+    PaymentId:
+      name: paymentId
       in: path
       required: true
       schema:
@@ -270,7 +495,11 @@ components:
           type: integer
         ownerChatMessages:
           type: integer
-      required: [date, appViews, communityOpens, communityPosts, ownerChatMessages]
+        paymentConfirmations:
+          type: integer
+        paymentFailures:
+          type: integer
+      required: [date, appViews, communityOpens, communityPosts, ownerChatMessages, paymentConfirmations, paymentFailures]
     UsageSummary:
       type: object
       properties:
@@ -318,4 +547,207 @@ components:
         stored:
           type: boolean
       required: [answer, stored]
+    WalletChain:
+      type: string
+      enum: [solana, ethereum, base, polygon]
+    MemberProfile:
+      type: object
+      properties:
+        handle:
+          type: string
+        displayName:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+      required: [handle, displayName, createdAt, updatedAt]
+    MemberWallet:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        chain:
+          $ref: "#/components/schemas/WalletChain"
+        address:
+          type: string
+        verifiedAt:
+          type: string
+          format: date-time
+        publicVisible:
+          type: boolean
+      required: [id, chain, address, verifiedAt, publicVisible]
+    MembershipStatus:
+      type: object
+      properties:
+        active:
+          type: boolean
+        expiresAt:
+          type: ["string", "null"]
+          format: date-time
+      required: [active, expiresAt]
+    MyMemberProfileResponse:
+      type: object
+      properties:
+        profile:
+          oneOf:
+            - $ref: "#/components/schemas/MemberProfile"
+            - type: "null"
+        wallets:
+          type: array
+          items:
+            $ref: "#/components/schemas/MemberWallet"
+        membership:
+          $ref: "#/components/schemas/MembershipStatus"
+      required: [profile, wallets, membership]
+    PublicMemberProfile:
+      type: object
+      properties:
+        handle:
+          type: string
+        displayName:
+          type: string
+        wallets:
+          type: array
+          items:
+            type: object
+            properties:
+              chain:
+                $ref: "#/components/schemas/WalletChain"
+              address:
+                type: string
+            required: [chain, address]
+      required: [handle, displayName, wallets]
+    MemberProfileInput:
+      type: object
+      properties:
+        handle:
+          type: string
+          minLength: 3
+          maxLength: 24
+          pattern: "^[a-z0-9][a-z0-9_-]*[a-z0-9]$"
+        displayName:
+          type: string
+          minLength: 2
+          maxLength: 32
+      required: [handle, displayName]
+    WalletChallengeInput:
+      type: object
+      properties:
+        chain:
+          $ref: "#/components/schemas/WalletChain"
+        address:
+          type: string
+          minLength: 1
+          maxLength: 128
+      required: [chain, address]
+    WalletChallenge:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        message:
+          type: string
+        expiresAt:
+          type: string
+          format: date-time
+      required: [id, message, expiresAt]
+    WalletVerificationInput:
+      type: object
+      properties:
+        signature:
+          type: string
+          minLength: 32
+          maxLength: 256
+      required: [signature]
+    WalletVisibilityInput:
+      type: object
+      properties:
+        publicVisible:
+          type: boolean
+      required: [publicVisible]
+    SolPaymentConfig:
+      type: object
+      properties:
+        enabled:
+          type: boolean
+        network:
+          type: string
+          enum: [devnet, mainnet-beta]
+        receiverAddress:
+          type: ["string", "null"]
+      required: [enabled, network, receiverAddress]
+    SolQuoteInput:
+      type: object
+      properties:
+        payerAddress:
+          type: string
+          minLength: 32
+          maxLength: 64
+      required: [payerAddress]
+    SolPaymentQuote:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        payerAddress:
+          type: string
+        receiverAddress:
+          type: string
+        network:
+          type: string
+          enum: [devnet, mainnet-beta]
+        usdCents:
+          type: integer
+        solUsd:
+          type: string
+        amountLamports:
+          type: string
+        amountSol:
+          type: string
+        feeLamports:
+          type: string
+        memo:
+          type: string
+        blockhash:
+          type: string
+        lastValidBlockHeight:
+          type: integer
+        priceSource:
+          type: string
+        expiresAt:
+          type: string
+          format: date-time
+      required: [id, payerAddress, receiverAddress, network, usdCents, solUsd, amountLamports, amountSol, feeLamports, memo, blockhash, lastValidBlockHeight, priceSource, expiresAt]
+    SolPaymentInput:
+      type: object
+      properties:
+        quoteId:
+          type: string
+          format: uuid
+        signature:
+          type: string
+          minLength: 64
+          maxLength: 128
+      required: [quoteId, signature]
+    SolPaymentStatus:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        status:
+          type: string
+          enum: [pending, confirmed, failed, expired]
+        confirmedAt:
+          type: ["string", "null"]
+          format: date-time
+        message:
+          type: ["string", "null"]
+      required: [id, status, confirmedAt, message]
 

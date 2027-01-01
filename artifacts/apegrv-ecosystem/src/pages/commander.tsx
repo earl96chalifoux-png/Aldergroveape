@@ -140,13 +140,30 @@ export default function CommanderPage() {
           <div className="metric-head"><div><p className="eyebrow">ACTIVITY, NOT AUDIENCE</p><h2>Last 30 days</h2></div><button className="session-end" type="button" onClick={endSession} disabled={deleteSession.isPending} data-testid="button-close-owner-session">{deleteSession.isPending ? 'Closing…' : 'Lock cockpit'}</button></div>
           {usageQuery.isLoading ? <div className="commander-skeleton metrics-skeleton" data-testid="state-usage-loading"><span /><span /><span /></div> : usageQuery.isError ? <div className="inline-status error" role="alert" data-testid="state-usage-error">Usage totals unavailable. <button type="button" onClick={() => void usageQuery.refetch()} data-testid="button-retry-usage">Retry</button></div> : (
             <div className="activity-grid" data-testid="state-usage-summary">
-              {[['App views', totals?.appViews ?? 0, Activity], ['Community opens', totals?.communityOpens ?? 0, MessageSquare], ['Community posts', totals?.communityPosts ?? 0, BarChart3], ['Owner guide asks', totals?.ownerChatMessages ?? 0, ShieldCheck]].map(([label, value, Icon]) => {
+              {[['App views', totals?.appViews ?? 0, Activity], ['Community opens', totals?.communityOpens ?? 0, MessageSquare], ['Community posts', totals?.communityPosts ?? 0, BarChart3], ['Owner guide asks', totals?.ownerChatMessages ?? 0, ShieldCheck], ['Payment confirmations', totals?.paymentConfirmations ?? 0, ShieldCheck], ['Payment failures', totals?.paymentFailures ?? 0, Activity]].map(([label, value, Icon]) => {
                 const MetricIcon = Icon as typeof Activity;
                 return <article className="activity-metric" key={label as string}><span className="metric-icon"><MetricIcon size={17} /></span><strong>{Number(value).toLocaleString()}</strong><small>{label as string}</small></article>;
               })}
             </div>
           )}
           <p className="aggregate-note"><Clock3 size={14} /> Daily totals only. These counts do not identify unique people, accounts, or devices.</p>
+          {!usageQuery.isLoading && !usageQuery.isError && (
+            <div className="usage-daily-wrap" data-testid="state-usage-daily-aggregates">
+              <p className="eyebrow">DAILY COUNTS · AGGREGATES ONLY</p>
+              <div className="usage-daily-scroll">
+                <table className="usage-daily-table">
+                  <thead><tr><th scope="col">Date</th><th scope="col">App views</th><th scope="col">Room opens</th><th scope="col">Payments confirmed</th><th scope="col">Payment failures</th></tr></thead>
+                  <tbody>
+                    {(usageQuery.data?.records ?? []).slice(-7).reverse().map((day) => (
+                      <tr key={day.date} data-testid={`row-usage-day-${day.date}`}>
+                        <th scope="row">{prettyDate(day.date)}</th><td>{day.appViews}</td><td>{day.communityOpens}</td><td>{day.paymentConfirmations}</td><td>{day.paymentFailures}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
         </section>
 
         <div className="commander-columns">

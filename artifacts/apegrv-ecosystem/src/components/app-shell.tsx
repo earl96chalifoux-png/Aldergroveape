@@ -2,7 +2,7 @@ import { useState, type ReactNode } from 'react';
 import { useClerk, useUser } from '@clerk/react';
 import { useDeleteCommanderSession } from '@workspace/api-client-react';
 import { Link, useLocation } from 'wouter';
-import { ArrowUpRight, Menu, Shield, X } from 'lucide-react';
+import { ArrowUpRight, Menu, Shield, UserRound, X } from 'lucide-react';
 
 export function AppShell({ children }: { children: ReactNode }) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -34,6 +34,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         <nav className={`hub-nav${menuOpen ? ' is-open' : ''}`} aria-label="Main navigation">
           <Link href="/" onClick={() => setMenuOpen(false)} className={location === '/' ? 'active' : ''} data-testid="link-nav-home">The project</Link>
           <Link href="/community" onClick={() => setMenuOpen(false)} className={location === '/community' ? 'active' : ''} data-testid="link-nav-community">Community room</Link>
+          <Link href="/membership" onClick={() => setMenuOpen(false)} className={location === '/membership' ? 'active' : ''} data-testid="link-nav-membership"><UserRound size={14} /> Membership</Link>
           <Link href="/commander" onClick={() => setMenuOpen(false)} className={location === '/commander' ? 'active' : ''} data-testid="link-nav-commander"><Shield size={14} /> Commander</Link>
         </nav>
         <div className="hub-account">

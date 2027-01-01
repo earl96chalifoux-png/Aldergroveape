@@ -7,6 +7,8 @@ export const dailyUsageTable = pgTable("apegrv_daily_usage", {
   communityOpens: integer("community_opens").notNull().default(0),
   communityPosts: integer("community_posts").notNull().default(0),
   ownerChatMessages: integer("owner_chat_messages").notNull().default(0),
+  paymentConfirmations: integer("payment_confirmations").notNull().default(0),
+  paymentFailures: integer("payment_failures").notNull().default(0),
 });
 
 export const insertDailyUsageSchema = createInsertSchema(dailyUsageTable);

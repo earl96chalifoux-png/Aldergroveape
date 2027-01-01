@@ -34,8 +34,23 @@ import type {
   CreateCommunityMessage,
   GetCommanderUsageParams,
   HealthStatus,
+  MemberProfile,
+  MemberProfileInput,
+  MemberWallet,
+  MembershipStatus,
+  MyMemberProfileResponse,
+  PublicMemberProfile,
+  SolPaymentConfig,
+  SolPaymentInput,
+  SolPaymentQuote,
+  SolPaymentStatus,
+  SolQuoteInput,
   UsageEvent,
-  UsageSummary
+  UsageSummary,
+  WalletChallenge,
+  WalletChallengeInput,
+  WalletVerificationInput,
+  WalletVisibilityInput
 } from './api.schemas';
 
 import { customFetch } from '../custom-fetch';
@@ -91,7 +106,8 @@ export const getHealthCheckUrl = () => {
 
 
   return `/api/healthz`
-     }
+}
+
 /**
  * Returns server health status
  * @summary Health check
@@ -1175,4 +1191,1082 @@ export const useSendCommanderChatMessage = <TError = ErrorType<unknown>,
       > => {
       return useMutation(getSendCommanderChatMessageMutationOptions(options), queryClient);
     }
+
+export const getGetMyMemberProfileUrl = () => {
+
+
+
+
+  return `/api/profiles/me`
+}
+
+/**
+ * Requires a signed-in Clerk session. Does not return email or personal identity details.
+ * @summary Read the signed-in member profile
+ */
+export const getMyMemberProfile = async ( options?: Parameters<typeof customFetch>[1]): Promise<MyMemberProfileResponse> => {
+
+  return customFetch<MyMemberProfileResponse>(getGetMyMemberProfileUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetMyMemberProfileQueryKey = () => {
+    return [
+    `/api/profiles/me`
+    ] as const;
+    }
+
+
+export const getGetMyMemberProfileQueryOptions = <TData = Awaited<ReturnType<typeof getMyMemberProfile>>, TError = ErrorType<unknown>>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyMemberProfile>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetMyMemberProfileQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getMyMemberProfile>>> = ({ signal }) => getMyMemberProfile({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getMyMemberProfile>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetMyMemberProfileQueryResult = NonNullable<Awaited<ReturnType<typeof getMyMemberProfile>>>
+export type GetMyMemberProfileQueryError = ErrorType<unknown>
+
+
+/**
+ * Requires a signed-in Clerk session. Does not return email or personal identity details.
+ * @summary Read the signed-in member profile
+ */
+export function useGetMyMemberProfile<TData = Awaited<ReturnType<typeof getMyMemberProfile>>, TError = ErrorType<unknown>>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyMemberProfile>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getMyMemberProfile>>,
+          TError,
+          Awaited<ReturnType<typeof getMyMemberProfile>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Requires a signed-in Clerk session. Does not return email or personal identity details.
+ * @summary Read the signed-in member profile
+ */
+export function useGetMyMemberProfile<TData = Awaited<ReturnType<typeof getMyMemberProfile>>, TError = ErrorType<unknown>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyMemberProfile>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getMyMemberProfile>>,
+          TError,
+          Awaited<ReturnType<typeof getMyMemberProfile>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Requires a signed-in Clerk session. Does not return email or personal identity details.
+ * @summary Read the signed-in member profile
+ */
+export function useGetMyMemberProfile<TData = Awaited<ReturnType<typeof getMyMemberProfile>>, TError = ErrorType<unknown>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyMemberProfile>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Requires a signed-in Clerk session. Does not return email or personal identity details.
+ * @summary Read the signed-in member profile
+ */
+export function useGetMyMemberProfile<TData = Awaited<ReturnType<typeof getMyMemberProfile>>, TError = ErrorType<unknown>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyMemberProfile>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetMyMemberProfileQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getUpsertMyMemberProfileUrl = () => {
+
+
+
+
+  return `/api/profiles/me`
+}
+
+/**
+ * Requires a signed-in Clerk session. Profile names and handles are public.
+ * @summary Create or update the member profile
+ */
+export const upsertMyMemberProfile = async (memberProfileInput: MemberProfileInput, options?: Parameters<typeof customFetch>[1]): Promise<MemberProfile> => {
+
+  return customFetch<MemberProfile>(getUpsertMyMemberProfileUrl(),
+  {
+    ...options,
+    method: 'PUT',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(memberProfileInput)
+  }
+);}
+
+
+
+
+
+export const getUpsertMyMemberProfileMutationKey = () => ['upsertMyMemberProfile'] as const;
+
+export const getUpsertMyMemberProfileMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof upsertMyMemberProfile>>, TError,UpsertMyMemberProfileMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof upsertMyMemberProfile>>, TError,UpsertMyMemberProfileMutationVariables, TContext> => {
+
+const mutationKey = getUpsertMyMemberProfileMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof upsertMyMemberProfile>>, UpsertMyMemberProfileMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  upsertMyMemberProfile(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type UpsertMyMemberProfileMutationResult = NonNullable<Awaited<ReturnType<typeof upsertMyMemberProfile>>>
+    export type UpsertMyMemberProfileMutationBody = BodyType<MemberProfileInput>
+    export type UpsertMyMemberProfileMutationError = ErrorType<unknown>
+    export type UpsertMyMemberProfileMutationVariables = {data: BodyType<MemberProfileInput>}
+
+    /**
+ * Requires a signed-in Clerk session. Profile names and handles are public.
+ * @summary Create or update the member profile
+ */
+export const useUpsertMyMemberProfile = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof upsertMyMemberProfile>>, TError,UpsertMyMemberProfileMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof upsertMyMemberProfile>>,
+        TError,
+        UpsertMyMemberProfileMutationVariables,
+        TContext
+      > => {
+      return useMutation(getUpsertMyMemberProfileMutationOptions(options), queryClient);
+    }
+
+export const getGetPublicMemberProfileUrl = (handle: string,) => {
+
+
+
+
+  return `/api/profiles/${handle}`
+}
+
+/**
+ * @summary Read a public member profile
+ */
+export const getPublicMemberProfile = async (handle: string, options?: Parameters<typeof customFetch>[1]): Promise<PublicMemberProfile> => {
+
+  return customFetch<PublicMemberProfile>(getGetPublicMemberProfileUrl(handle),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetPublicMemberProfileQueryKey = (handle: string,) => {
+    return [
+    `/api/profiles/${handle}`
+    ] as const;
+    }
+
+
+export const getGetPublicMemberProfileQueryOptions = <TData = Awaited<ReturnType<typeof getPublicMemberProfile>>, TError = ErrorType<void>>(handle: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPublicMemberProfile>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetPublicMemberProfileQueryKey(handle);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getPublicMemberProfile>>> = ({ signal }) => getPublicMemberProfile(handle, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: handle !== null && handle !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getPublicMemberProfile>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetPublicMemberProfileQueryResult = NonNullable<Awaited<ReturnType<typeof getPublicMemberProfile>>>
+export type GetPublicMemberProfileQueryError = ErrorType<void>
+
+
+/** @summary Read a public member profile */
+export function useGetPublicMemberProfile<TData = Awaited<ReturnType<typeof getPublicMemberProfile>>, TError = ErrorType<void>>(
+ handle: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPublicMemberProfile>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getPublicMemberProfile>>,
+          TError,
+          Awaited<ReturnType<typeof getPublicMemberProfile>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Read a public member profile */
+export function useGetPublicMemberProfile<TData = Awaited<ReturnType<typeof getPublicMemberProfile>>, TError = ErrorType<void>>(
+ handle: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPublicMemberProfile>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getPublicMemberProfile>>,
+          TError,
+          Awaited<ReturnType<typeof getPublicMemberProfile>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Read a public member profile */
+export function useGetPublicMemberProfile<TData = Awaited<ReturnType<typeof getPublicMemberProfile>>, TError = ErrorType<void>>(
+ handle: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPublicMemberProfile>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Read a public member profile */
+export function useGetPublicMemberProfile<TData = Awaited<ReturnType<typeof getPublicMemberProfile>>, TError = ErrorType<void>>(
+ handle: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getPublicMemberProfile>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetPublicMemberProfileQueryOptions(handle,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getCreateWalletChallengeUrl = () => {
+
+
+
+
+  return `/api/wallets/challenges`
+}
+
+/**
+ * Requires a signed-in Clerk session. The member signs a message only; the app never receives keys or transaction authority.
+ * @summary Create a one-time wallet ownership challenge
+ */
+export const createWalletChallenge = async (walletChallengeInput: WalletChallengeInput, options?: Parameters<typeof customFetch>[1]): Promise<WalletChallenge> => {
+
+  return customFetch<WalletChallenge>(getCreateWalletChallengeUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(walletChallengeInput)
+  }
+);}
+
+
+
+
+
+export const getCreateWalletChallengeMutationKey = () => ['createWalletChallenge'] as const;
+
+export const getCreateWalletChallengeMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createWalletChallenge>>, TError,CreateWalletChallengeMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof createWalletChallenge>>, TError,CreateWalletChallengeMutationVariables, TContext> => {
+
+const mutationKey = getCreateWalletChallengeMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createWalletChallenge>>, CreateWalletChallengeMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  createWalletChallenge(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CreateWalletChallengeMutationResult = NonNullable<Awaited<ReturnType<typeof createWalletChallenge>>>
+    export type CreateWalletChallengeMutationBody = BodyType<WalletChallengeInput>
+    export type CreateWalletChallengeMutationError = ErrorType<unknown>
+    export type CreateWalletChallengeMutationVariables = {data: BodyType<WalletChallengeInput>}
+
+    /**
+ * Requires a signed-in Clerk session. The member signs a message only; the app never receives keys or transaction authority.
+ * @summary Create a one-time wallet ownership challenge
+ */
+export const useCreateWalletChallenge = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createWalletChallenge>>, TError,CreateWalletChallengeMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof createWalletChallenge>>,
+        TError,
+        CreateWalletChallengeMutationVariables,
+        TContext
+      > => {
+      return useMutation(getCreateWalletChallengeMutationOptions(options), queryClient);
+    }
+
+export const getVerifyWalletChallengeUrl = (challengeId: string,) => {
+
+
+
+
+  return `/api/wallets/challenges/${challengeId}/verify`
+}
+
+/**
+ * Requires a signed-in Clerk session. Challenges are single-use and expire after five minutes.
+ * @summary Verify a signed wallet challenge
+ */
+export const verifyWalletChallenge = async (challengeId: string,
+    walletVerificationInput: WalletVerificationInput, options?: Parameters<typeof customFetch>[1]): Promise<MemberWallet> => {
+
+  return customFetch<MemberWallet>(getVerifyWalletChallengeUrl(challengeId),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(walletVerificationInput)
+  }
+);}
+
+
+
+
+
+export const getVerifyWalletChallengeMutationKey = () => ['verifyWalletChallenge'] as const;
+
+export const getVerifyWalletChallengeMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof verifyWalletChallenge>>, TError,VerifyWalletChallengeMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof verifyWalletChallenge>>, TError,VerifyWalletChallengeMutationVariables, TContext> => {
+
+const mutationKey = getVerifyWalletChallengeMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof verifyWalletChallenge>>, VerifyWalletChallengeMutationVariables> = (props) => {
+          const {challengeId,data} = props ?? {};
+
+          return  verifyWalletChallenge(challengeId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type VerifyWalletChallengeMutationResult = NonNullable<Awaited<ReturnType<typeof verifyWalletChallenge>>>
+    export type VerifyWalletChallengeMutationBody = BodyType<WalletVerificationInput>
+    export type VerifyWalletChallengeMutationError = ErrorType<unknown>
+    export type VerifyWalletChallengeMutationVariables = {challengeId: string;data: BodyType<WalletVerificationInput>}
+
+    /**
+ * Requires a signed-in Clerk session. Challenges are single-use and expire after five minutes.
+ * @summary Verify a signed wallet challenge
+ */
+export const useVerifyWalletChallenge = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof verifyWalletChallenge>>, TError,VerifyWalletChallengeMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof verifyWalletChallenge>>,
+        TError,
+        VerifyWalletChallengeMutationVariables,
+        TContext
+      > => {
+      return useMutation(getVerifyWalletChallengeMutationOptions(options), queryClient);
+    }
+
+export const getUpdateMemberWalletUrl = (walletId: string,) => {
+
+
+
+
+  return `/api/wallets/${walletId}`
+}
+
+/**
+ * Requires a signed-in Clerk session. Addresses are hidden unless the member opts in.
+ * @summary Change public wallet visibility
+ */
+export const updateMemberWallet = async (walletId: string,
+    walletVisibilityInput: WalletVisibilityInput, options?: Parameters<typeof customFetch>[1]): Promise<MemberWallet> => {
+
+  return customFetch<MemberWallet>(getUpdateMemberWalletUrl(walletId),
+  {
+    ...options,
+    method: 'PATCH',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(walletVisibilityInput)
+  }
+);}
+
+
+
+
+
+export const getUpdateMemberWalletMutationKey = () => ['updateMemberWallet'] as const;
+
+export const getUpdateMemberWalletMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateMemberWallet>>, TError,UpdateMemberWalletMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof updateMemberWallet>>, TError,UpdateMemberWalletMutationVariables, TContext> => {
+
+const mutationKey = getUpdateMemberWalletMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updateMemberWallet>>, UpdateMemberWalletMutationVariables> = (props) => {
+          const {walletId,data} = props ?? {};
+
+          return  updateMemberWallet(walletId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type UpdateMemberWalletMutationResult = NonNullable<Awaited<ReturnType<typeof updateMemberWallet>>>
+    export type UpdateMemberWalletMutationBody = BodyType<WalletVisibilityInput>
+    export type UpdateMemberWalletMutationError = ErrorType<unknown>
+    export type UpdateMemberWalletMutationVariables = {walletId: string;data: BodyType<WalletVisibilityInput>}
+
+    /**
+ * Requires a signed-in Clerk session. Addresses are hidden unless the member opts in.
+ * @summary Change public wallet visibility
+ */
+export const useUpdateMemberWallet = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateMemberWallet>>, TError,UpdateMemberWalletMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof updateMemberWallet>>,
+        TError,
+        UpdateMemberWalletMutationVariables,
+        TContext
+      > => {
+      return useMutation(getUpdateMemberWalletMutationOptions(options), queryClient);
+    }
+
+export const getDeleteMemberWalletUrl = (walletId: string,) => {
+
+
+
+
+  return `/api/wallets/${walletId}`
+}
+
+/**
+ * Requires a signed-in Clerk session.
+ * @summary Remove the signed-in member wallet link
+ */
+export const deleteMemberWallet = async (walletId: string, options?: Parameters<typeof customFetch>[1]): Promise<void> => {
+
+  return customFetch<void>(getDeleteMemberWalletUrl(walletId),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+
+
+export const getDeleteMemberWalletMutationKey = () => ['deleteMemberWallet'] as const;
+
+export const getDeleteMemberWalletMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteMemberWallet>>, TError,DeleteMemberWalletMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof deleteMemberWallet>>, TError,DeleteMemberWalletMutationVariables, TContext> => {
+
+const mutationKey = getDeleteMemberWalletMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof deleteMemberWallet>>, DeleteMemberWalletMutationVariables> = (props) => {
+          const {walletId} = props ?? {};
+
+          return  deleteMemberWallet(walletId,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type DeleteMemberWalletMutationResult = NonNullable<Awaited<ReturnType<typeof deleteMemberWallet>>>
+
+    export type DeleteMemberWalletMutationError = ErrorType<unknown>
+    export type DeleteMemberWalletMutationVariables = {walletId: string}
+
+    /**
+ * Requires a signed-in Clerk session.
+ * @summary Remove the signed-in member wallet link
+ */
+export const useDeleteMemberWallet = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteMemberWallet>>, TError,DeleteMemberWalletMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof deleteMemberWallet>>,
+        TError,
+        DeleteMemberWalletMutationVariables,
+        TContext
+      > => {
+      return useMutation(getDeleteMemberWalletMutationOptions(options), queryClient);
+    }
+
+export const getGetSolPaymentConfigUrl = () => {
+
+
+
+
+  return `/api/payments/sol/config`
+}
+
+/**
+ * @summary Read SOL checkout availability
+ */
+export const getSolPaymentConfig = async ( options?: Parameters<typeof customFetch>[1]): Promise<SolPaymentConfig> => {
+
+  return customFetch<SolPaymentConfig>(getGetSolPaymentConfigUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetSolPaymentConfigQueryKey = () => {
+    return [
+    `/api/payments/sol/config`
+    ] as const;
+    }
+
+
+export const getGetSolPaymentConfigQueryOptions = <TData = Awaited<ReturnType<typeof getSolPaymentConfig>>, TError = ErrorType<unknown>>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getSolPaymentConfig>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetSolPaymentConfigQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getSolPaymentConfig>>> = ({ signal }) => getSolPaymentConfig({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getSolPaymentConfig>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetSolPaymentConfigQueryResult = NonNullable<Awaited<ReturnType<typeof getSolPaymentConfig>>>
+export type GetSolPaymentConfigQueryError = ErrorType<unknown>
+
+
+/** @summary Read SOL checkout availability */
+export function useGetSolPaymentConfig<TData = Awaited<ReturnType<typeof getSolPaymentConfig>>, TError = ErrorType<unknown>>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getSolPaymentConfig>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getSolPaymentConfig>>,
+          TError,
+          Awaited<ReturnType<typeof getSolPaymentConfig>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Read SOL checkout availability */
+export function useGetSolPaymentConfig<TData = Awaited<ReturnType<typeof getSolPaymentConfig>>, TError = ErrorType<unknown>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getSolPaymentConfig>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getSolPaymentConfig>>,
+          TError,
+          Awaited<ReturnType<typeof getSolPaymentConfig>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Read SOL checkout availability */
+export function useGetSolPaymentConfig<TData = Awaited<ReturnType<typeof getSolPaymentConfig>>, TError = ErrorType<unknown>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getSolPaymentConfig>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/** @summary Read SOL checkout availability */
+export function useGetSolPaymentConfig<TData = Awaited<ReturnType<typeof getSolPaymentConfig>>, TError = ErrorType<unknown>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getSolPaymentConfig>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetSolPaymentConfigQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getCreateSolPaymentQuoteUrl = () => {
+
+
+
+
+  return `/api/payments/sol/quotes`
+}
+
+/**
+ * Requires a signed-in Clerk session and a verified linked Solana wallet. The quote is for one US$9.99 payment and is valid for five minutes.
+ * @summary Create a short-lived SOL membership quote
+ */
+export const createSolPaymentQuote = async (solQuoteInput: SolQuoteInput, options?: Parameters<typeof customFetch>[1]): Promise<SolPaymentQuote> => {
+
+  return customFetch<SolPaymentQuote>(getCreateSolPaymentQuoteUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(solQuoteInput)
+  }
+);}
+
+
+
+
+
+export const getCreateSolPaymentQuoteMutationKey = () => ['createSolPaymentQuote'] as const;
+
+export const getCreateSolPaymentQuoteMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createSolPaymentQuote>>, TError,CreateSolPaymentQuoteMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof createSolPaymentQuote>>, TError,CreateSolPaymentQuoteMutationVariables, TContext> => {
+
+const mutationKey = getCreateSolPaymentQuoteMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createSolPaymentQuote>>, CreateSolPaymentQuoteMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  createSolPaymentQuote(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CreateSolPaymentQuoteMutationResult = NonNullable<Awaited<ReturnType<typeof createSolPaymentQuote>>>
+    export type CreateSolPaymentQuoteMutationBody = BodyType<SolQuoteInput>
+    export type CreateSolPaymentQuoteMutationError = ErrorType<unknown>
+    export type CreateSolPaymentQuoteMutationVariables = {data: BodyType<SolQuoteInput>}
+
+    /**
+ * Requires a signed-in Clerk session and a verified linked Solana wallet. The quote is for one US$9.99 payment and is valid for five minutes.
+ * @summary Create a short-lived SOL membership quote
+ */
+export const useCreateSolPaymentQuote = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createSolPaymentQuote>>, TError,CreateSolPaymentQuoteMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof createSolPaymentQuote>>,
+        TError,
+        CreateSolPaymentQuoteMutationVariables,
+        TContext
+      > => {
+      return useMutation(getCreateSolPaymentQuoteMutationOptions(options), queryClient);
+    }
+
+export const getSubmitSolPaymentUrl = () => {
+
+
+
+
+  return `/api/payments/sol/payments`
+}
+
+/**
+ * Requires a signed-in Clerk session. Does not grant membership until the server verifies a finalized Solana transaction.
+ * @summary Submit a wallet-signed payment for verification
+ */
+export const submitSolPayment = async (solPaymentInput: SolPaymentInput, options?: Parameters<typeof customFetch>[1]): Promise<SolPaymentStatus> => {
+
+  return customFetch<SolPaymentStatus>(getSubmitSolPaymentUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(solPaymentInput)
+  }
+);}
+
+
+
+
+
+export const getSubmitSolPaymentMutationKey = () => ['submitSolPayment'] as const;
+
+export const getSubmitSolPaymentMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof submitSolPayment>>, TError,SubmitSolPaymentMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof submitSolPayment>>, TError,SubmitSolPaymentMutationVariables, TContext> => {
+
+const mutationKey = getSubmitSolPaymentMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof submitSolPayment>>, SubmitSolPaymentMutationVariables> = (props) => {
+          const {data} = props ?? {};
+
+          return  submitSolPayment(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type SubmitSolPaymentMutationResult = NonNullable<Awaited<ReturnType<typeof submitSolPayment>>>
+    export type SubmitSolPaymentMutationBody = BodyType<SolPaymentInput>
+    export type SubmitSolPaymentMutationError = ErrorType<unknown>
+    export type SubmitSolPaymentMutationVariables = {data: BodyType<SolPaymentInput>}
+
+    /**
+ * Requires a signed-in Clerk session. Does not grant membership until the server verifies a finalized Solana transaction.
+ * @summary Submit a wallet-signed payment for verification
+ */
+export const useSubmitSolPayment = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof submitSolPayment>>, TError,SubmitSolPaymentMutationVariables, TContext>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof submitSolPayment>>,
+        TError,
+        SubmitSolPaymentMutationVariables,
+        TContext
+      > => {
+      return useMutation(getSubmitSolPaymentMutationOptions(options), queryClient);
+    }
+
+export const getGetSolPaymentStatusUrl = (paymentId: string,) => {
+
+
+
+
+  return `/api/payments/sol/payments/${paymentId}`
+}
+
+/**
+ * Requires a signed-in Clerk session. The server verifies and settles the payment idempotently.
+ * @summary Check a submitted SOL payment
+ */
+export const getSolPaymentStatus = async (paymentId: string, options?: Parameters<typeof customFetch>[1]): Promise<SolPaymentStatus> => {
+
+  return customFetch<SolPaymentStatus>(getGetSolPaymentStatusUrl(paymentId),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetSolPaymentStatusQueryKey = (paymentId: string,) => {
+    return [
+    `/api/payments/sol/payments/${paymentId}`
+    ] as const;
+    }
+
+
+export const getGetSolPaymentStatusQueryOptions = <TData = Awaited<ReturnType<typeof getSolPaymentStatus>>, TError = ErrorType<unknown>>(paymentId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getSolPaymentStatus>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetSolPaymentStatusQueryKey(paymentId);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getSolPaymentStatus>>> = ({ signal }) => getSolPaymentStatus(paymentId, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: paymentId !== null && paymentId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getSolPaymentStatus>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetSolPaymentStatusQueryResult = NonNullable<Awaited<ReturnType<typeof getSolPaymentStatus>>>
+export type GetSolPaymentStatusQueryError = ErrorType<unknown>
+
+
+/**
+ * Requires a signed-in Clerk session. The server verifies and settles the payment idempotently.
+ * @summary Check a submitted SOL payment
+ */
+export function useGetSolPaymentStatus<TData = Awaited<ReturnType<typeof getSolPaymentStatus>>, TError = ErrorType<unknown>>(
+ paymentId: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getSolPaymentStatus>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getSolPaymentStatus>>,
+          TError,
+          Awaited<ReturnType<typeof getSolPaymentStatus>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Requires a signed-in Clerk session. The server verifies and settles the payment idempotently.
+ * @summary Check a submitted SOL payment
+ */
+export function useGetSolPaymentStatus<TData = Awaited<ReturnType<typeof getSolPaymentStatus>>, TError = ErrorType<unknown>>(
+ paymentId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getSolPaymentStatus>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getSolPaymentStatus>>,
+          TError,
+          Awaited<ReturnType<typeof getSolPaymentStatus>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Requires a signed-in Clerk session. The server verifies and settles the payment idempotently.
+ * @summary Check a submitted SOL payment
+ */
+export function useGetSolPaymentStatus<TData = Awaited<ReturnType<typeof getSolPaymentStatus>>, TError = ErrorType<unknown>>(
+ paymentId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getSolPaymentStatus>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Requires a signed-in Clerk session. The server verifies and settles the payment idempotently.
+ * @summary Check a submitted SOL payment
+ */
+export function useGetSolPaymentStatus<TData = Awaited<ReturnType<typeof getSolPaymentStatus>>, TError = ErrorType<unknown>>(
+ paymentId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getSolPaymentStatus>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetSolPaymentStatusQueryOptions(paymentId,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getGetMyMembershipUrl = () => {
+
+
+
+
+  return `/api/membership/me`
+}
+
+/**
+ * Requires a signed-in Clerk session.
+ * @summary Read the signed-in member entitlement
+ */
+export const getMyMembership = async ( options?: Parameters<typeof customFetch>[1]): Promise<MembershipStatus> => {
+
+  return customFetch<MembershipStatus>(getGetMyMembershipUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetMyMembershipQueryKey = () => {
+    return [
+    `/api/membership/me`
+    ] as const;
+    }
+
+
+export const getGetMyMembershipQueryOptions = <TData = Awaited<ReturnType<typeof getMyMembership>>, TError = ErrorType<unknown>>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyMembership>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetMyMembershipQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getMyMembership>>> = ({ signal }) => getMyMembership({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getMyMembership>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type GetMyMembershipQueryResult = NonNullable<Awaited<ReturnType<typeof getMyMembership>>>
+export type GetMyMembershipQueryError = ErrorType<unknown>
+
+
+/**
+ * Requires a signed-in Clerk session.
+ * @summary Read the signed-in member entitlement
+ */
+export function useGetMyMembership<TData = Awaited<ReturnType<typeof getMyMembership>>, TError = ErrorType<unknown>>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyMembership>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getMyMembership>>,
+          TError,
+          Awaited<ReturnType<typeof getMyMembership>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Requires a signed-in Clerk session.
+ * @summary Read the signed-in member entitlement
+ */
+export function useGetMyMembership<TData = Awaited<ReturnType<typeof getMyMembership>>, TError = ErrorType<unknown>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyMembership>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getMyMembership>>,
+          TError,
+          Awaited<ReturnType<typeof getMyMembership>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Requires a signed-in Clerk session.
+ * @summary Read the signed-in member entitlement
+ */
+export function useGetMyMembership<TData = Awaited<ReturnType<typeof getMyMembership>>, TError = ErrorType<unknown>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyMembership>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+/**
+ * Requires a signed-in Clerk session.
+ * @summary Read the signed-in member entitlement
+ */
+export function useGetMyMembership<TData = Awaited<ReturnType<typeof getMyMembership>>, TError = ErrorType<unknown>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getMyMembership>>, TError, TData>>, request?: SecondParameter<typeof customFetch>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+
+  const queryOptions = getGetMyMembershipQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
 

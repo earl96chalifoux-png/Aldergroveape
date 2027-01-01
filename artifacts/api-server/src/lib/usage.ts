@@ -6,7 +6,9 @@ export type UsageCounter =
   | "appViews"
   | "communityOpens"
   | "communityPosts"
-  | "ownerChatMessages";
+  | "ownerChatMessages"
+  | "paymentConfirmations"
+  | "paymentFailures";
 
 export function utcDay(now = new Date()): string {
   return now.toISOString().slice(0, 10);

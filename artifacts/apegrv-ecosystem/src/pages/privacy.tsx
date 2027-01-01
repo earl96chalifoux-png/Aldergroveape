@@ -34,21 +34,30 @@ export default function PrivacyPage() {
           <section className="privacy-section">
             <p className="eyebrow">03 / USAGE COUNTS</p>
             <h2>Daily totals, not visitor profiles.</h2>
-            <p>The Commander view counts app opens, community-room opens, public posts, and owner-guide requests by day. Those rows contain totals only: no unique-visitor IDs, IP addresses, device IDs, page paths, wallet data, or message text. Aggregates currently have no automatic expiry.</p>
+            <p>The Commander view counts app opens, community-room opens, public posts, owner-guide requests, payment confirmations, and payment failures by day. Those rows contain totals only: no unique-visitor IDs, IP addresses, device IDs, page paths, wallet addresses, individual wallet activity, or message text. Aggregates currently have no automatic expiry.</p>
           </section>
 
           <section className="privacy-section">
-            <p className="eyebrow">04 / SIGN-IN & OPERATIONS</p>
+            <p className="eyebrow">04 / MEMBER PROFILE & WALLETS</p>
+            <h2>You control what your profile reveals.</h2>
+            <p>The member space stores your chosen handle and display name, verified wallet address, network, verification time, and visibility preference. Wallet addresses are hidden publicly by default; only an address you opt in to show appears on your public profile. Wallet proof asks for one ownership-message signature and does not provide custody or wallet control.</p>
+            <p>A wallet signature proves control of an address, not a person's identity. No KYC provider is connected, and the app never requests a seed phrase, private key, token approval, or delegated wallet authority.</p>
+            <p>For membership verification, the app retains the quote, transaction signature, payer and receiver addresses, exact lamport amount, status, and timestamps. These records are used to verify one finalized SOL transfer, prevent replay, and grant 30 days of membership. They currently have no automatic expiry. The app does not monitor unrelated wallet activity; Commander shows daily payment totals only.</p>
+            <p>The quoted membership amount is US$9.99 equivalent in SOL. The wallet's estimated network fee is separate and shown before signing. The receiver is a regular wallet address, not a deployed payment contract. This preview uses devnet test SOL, which has no monetary value; mainnet checkout requires explicit production configuration and has not been enabled here.</p>
+          </section>
+
+          <section className="privacy-section">
+            <p className="eyebrow">05 / SIGN-IN & OPERATIONS</p>
             <h2>Authentication has its own provider.</h2>
             <p>Clerk handles account sign-in and may process account information needed for authentication. The app does not store email addresses in its project database. It stores the Clerk account ID with a public post and uses the account ID for temporary owner-passphrase rate limits; expired counters are cleared when Commander access is checked.</p>
             <p>Replit and Clerk may process connection or authentication data under their own service policies. The app's request logs include method, path, and response status, not request bodies. Clerk's development SDK may collect telemetry in development.</p>
           </section>
 
           <section className="privacy-section">
-            <p className="eyebrow">05 / CONTROLS & LIMITS</p>
+            <p className="eyebrow">06 / CONTROLS & LIMITS</p>
             <h2>Human control stays with the owner.</h2>
-            <p>Authors can remove their own public messages, and the owner can moderate any post. The owner guide cannot publish announcements, deploy changes, change access, connect a wallet, make purchases, mint tokens or NFTs, or move funds.</p>
-            <p>This prototype does not provide account export or account deletion controls. Review the project's actual legal and privacy obligations before public launch; this page does not guarantee compliance.</p>
+            <p>Authors can remove their own public messages, and the owner can moderate any post. The owner guide cannot publish announcements, deploy changes, change access, connect a wallet, mint tokens or NFTs, or move funds. A member must approve each SOL transfer in their own wallet; the app does not take temporary control.</p>
+            <p>Current public areas are not gated by membership, and no paid-service benefits are defined here. This prototype does not provide account export or account deletion controls. Review the project's actual legal, privacy, and payment obligations before public launch; this page does not guarantee compliance.</p>
           </section>
         </div>
       </main>

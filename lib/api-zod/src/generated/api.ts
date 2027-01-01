@@ -15,6 +15,8 @@ import * as zod from 'zod';
 export const HealthCheckResponse = zod.object({
   "status": zod.string()
 })
+
+
 /**
  * @summary List recent public messages
  */
@@ -137,14 +139,18 @@ export const GetCommanderUsageResponse = zod.object({
   "appViews": zod.int(),
   "communityOpens": zod.int(),
   "communityPosts": zod.int(),
-  "ownerChatMessages": zod.int()
+  "ownerChatMessages": zod.int(),
+  "paymentConfirmations": zod.int(),
+  "paymentFailures": zod.int()
 })),
   "totals": zod.object({
   "date": zod.coerce.date(),
   "appViews": zod.int(),
   "communityOpens": zod.int(),
   "communityPosts": zod.int(),
-  "ownerChatMessages": zod.int()
+  "ownerChatMessages": zod.int(),
+  "paymentConfirmations": zod.int(),
+  "paymentFailures": zod.int()
 })
 })
 
@@ -191,6 +197,248 @@ export const SendCommanderChatMessageBody = zod.object({
 export const SendCommanderChatMessageResponse = zod.object({
   "answer": zod.string(),
   "stored": zod.boolean()
+})
+
+
+/**
+ * Requires a signed-in Clerk session. Does not return email or personal identity details.
+ * @summary Read the signed-in member profile
+ */
+export const GetMyMemberProfileResponse = zod.object({
+  "profile": zod.union([zod.object({
+  "handle": zod.string(),
+  "displayName": zod.string(),
+  "createdAt": zod.coerce.date(),
+  "updatedAt": zod.coerce.date()
+}),zod.null()]),
+  "wallets": zod.array(zod.object({
+  "id": zod.uuid(),
+  "chain": zod.enum(['solana', 'ethereum', 'base', 'polygon']),
+  "address": zod.string(),
+  "verifiedAt": zod.coerce.date(),
+  "publicVisible": zod.boolean()
+})),
+  "membership": zod.object({
+  "active": zod.boolean(),
+  "expiresAt": zod.coerce.date().nullable()
+})
+})
+
+
+/**
+ * Requires a signed-in Clerk session. Profile names and handles are public.
+ * @summary Create or update the member profile
+ */
+export const upsertMyMemberProfileBodyHandleMin = 3;
+export const upsertMyMemberProfileBodyHandleMax = 24;
+
+
+export const upsertMyMemberProfileBodyHandleRegExp = new RegExp('^[a-z0-9][a-z0-9_-]*[a-z0-9]$');
+export const upsertMyMemberProfileBodyDisplayNameMin = 2;
+export const upsertMyMemberProfileBodyDisplayNameMax = 32;
+
+
+
+export const UpsertMyMemberProfileBody = zod.object({
+  "handle": zod.string().min(upsertMyMemberProfileBodyHandleMin).max(upsertMyMemberProfileBodyHandleMax).regex(upsertMyMemberProfileBodyHandleRegExp),
+  "displayName": zod.string().min(upsertMyMemberProfileBodyDisplayNameMin).max(upsertMyMemberProfileBodyDisplayNameMax)
+})
+
+export const UpsertMyMemberProfileResponse = zod.object({
+  "handle": zod.string(),
+  "displayName": zod.string(),
+  "createdAt": zod.coerce.date(),
+  "updatedAt": zod.coerce.date()
+})
+
+
+/**
+ * @summary Read a public member profile
+ */
+export const getPublicMemberProfilePathHandleMin = 3;
+export const getPublicMemberProfilePathHandleMax = 24;
+
+
+
+export const GetPublicMemberProfileParams = zod.object({
+  "handle": zod.coerce.string().min(getPublicMemberProfilePathHandleMin).max(getPublicMemberProfilePathHandleMax)
+})
+
+export const GetPublicMemberProfileResponse = zod.object({
+  "handle": zod.string(),
+  "displayName": zod.string(),
+  "wallets": zod.array(zod.object({
+  "chain": zod.enum(['solana', 'ethereum', 'base', 'polygon']),
+  "address": zod.string()
+}))
+})
+
+
+/**
+ * Requires a signed-in Clerk session. The member signs a message only; the app never receives keys or transaction authority.
+ * @summary Create a one-time wallet ownership challenge
+ */
+export const createWalletChallengeBodyAddressMin = 1;
+export const createWalletChallengeBodyAddressMax = 128;
+
+
+
+export const CreateWalletChallengeBody = zod.object({
+  "chain": zod.enum(['solana', 'ethereum', 'base', 'polygon']),
+  "address": zod.string().min(createWalletChallengeBodyAddressMin).max(createWalletChallengeBodyAddressMax)
+})
+
+export const CreateWalletChallengeResponse = zod.object({
+  "id": zod.uuid(),
+  "message": zod.string(),
+  "expiresAt": zod.coerce.date()
+})
+
+
+/**
+ * Requires a signed-in Clerk session. Challenges are single-use and expire after five minutes.
+ * @summary Verify a signed wallet challenge
+ */
+export const VerifyWalletChallengeParams = zod.object({
+  "challengeId": zod.uuid()
+})
+
+export const verifyWalletChallengeBodySignatureMin = 32;
+export const verifyWalletChallengeBodySignatureMax = 256;
+
+
+
+export const VerifyWalletChallengeBody = zod.object({
+  "signature": zod.string().min(verifyWalletChallengeBodySignatureMin).max(verifyWalletChallengeBodySignatureMax)
+})
+
+export const VerifyWalletChallengeResponse = zod.object({
+  "id": zod.uuid(),
+  "chain": zod.enum(['solana', 'ethereum', 'base', 'polygon']),
+  "address": zod.string(),
+  "verifiedAt": zod.coerce.date(),
+  "publicVisible": zod.boolean()
+})
+
+
+/**
+ * Requires a signed-in Clerk session. Addresses are hidden unless the member opts in.
+ * @summary Change public wallet visibility
+ */
+export const UpdateMemberWalletParams = zod.object({
+  "walletId": zod.uuid()
+})
+
+export const UpdateMemberWalletBody = zod.object({
+  "publicVisible": zod.boolean()
+})
+
+export const UpdateMemberWalletResponse = zod.object({
+  "id": zod.uuid(),
+  "chain": zod.enum(['solana', 'ethereum', 'base', 'polygon']),
+  "address": zod.string(),
+  "verifiedAt": zod.coerce.date(),
+  "publicVisible": zod.boolean()
+})
+
+
+/**
+ * Requires a signed-in Clerk session.
+ * @summary Remove the signed-in member wallet link
+ */
+export const DeleteMemberWalletParams = zod.object({
+  "walletId": zod.uuid()
+})
+
+export const DeleteMemberWalletResponse = zod.void()
+
+
+/**
+ * @summary Read SOL checkout availability
+ */
+export const GetSolPaymentConfigResponse = zod.object({
+  "enabled": zod.boolean(),
+  "network": zod.enum(['devnet', 'mainnet-beta']),
+  "receiverAddress": zod.string().nullable()
+})
+
+
+/**
+ * Requires a signed-in Clerk session and a verified linked Solana wallet. The quote is for one US$9.99 payment and is valid for five minutes.
+ * @summary Create a short-lived SOL membership quote
+ */
+export const createSolPaymentQuoteBodyPayerAddressMin = 32;
+export const createSolPaymentQuoteBodyPayerAddressMax = 64;
+
+
+
+export const CreateSolPaymentQuoteBody = zod.object({
+  "payerAddress": zod.string().min(createSolPaymentQuoteBodyPayerAddressMin).max(createSolPaymentQuoteBodyPayerAddressMax)
+})
+
+export const CreateSolPaymentQuoteResponse = zod.object({
+  "id": zod.uuid(),
+  "payerAddress": zod.string(),
+  "receiverAddress": zod.string(),
+  "network": zod.enum(['devnet', 'mainnet-beta']),
+  "usdCents": zod.int(),
+  "solUsd": zod.string(),
+  "amountLamports": zod.string(),
+  "amountSol": zod.string(),
+  "feeLamports": zod.string(),
+  "memo": zod.string(),
+  "blockhash": zod.string(),
+  "lastValidBlockHeight": zod.int(),
+  "priceSource": zod.string(),
+  "expiresAt": zod.coerce.date()
+})
+
+
+/**
+ * Requires a signed-in Clerk session. Does not grant membership until the server verifies a finalized Solana transaction.
+ * @summary Submit a wallet-signed payment for verification
+ */
+export const submitSolPaymentBodySignatureMin = 64;
+export const submitSolPaymentBodySignatureMax = 128;
+
+
+
+export const SubmitSolPaymentBody = zod.object({
+  "quoteId": zod.uuid(),
+  "signature": zod.string().min(submitSolPaymentBodySignatureMin).max(submitSolPaymentBodySignatureMax)
+})
+
+export const SubmitSolPaymentResponse = zod.object({
+  "id": zod.uuid(),
+  "status": zod.enum(['pending', 'confirmed', 'failed', 'expired']),
+  "confirmedAt": zod.coerce.date().nullable(),
+  "message": zod.string().nullable()
+})
+
+
+/**
+ * Requires a signed-in Clerk session. The server verifies and settles the payment idempotently.
+ * @summary Check a submitted SOL payment
+ */
+export const GetSolPaymentStatusParams = zod.object({
+  "paymentId": zod.uuid()
+})
+
+export const GetSolPaymentStatusResponse = zod.object({
+  "id": zod.uuid(),
+  "status": zod.enum(['pending', 'confirmed', 'failed', 'expired']),
+  "confirmedAt": zod.coerce.date().nullable(),
+  "message": zod.string().nullable()
+})
+
+
+/**
+ * Requires a signed-in Clerk session.
+ * @summary Read the signed-in member entitlement
+ */
+export const GetMyMembershipResponse = zod.object({
+  "active": zod.boolean(),
+  "expiresAt": zod.coerce.date().nullable()
 })
 
 

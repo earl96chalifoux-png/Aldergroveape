@@ -57,6 +57,8 @@ export interface UsageDay {
   communityOpens: number;
   communityPosts: number;
   ownerChatMessages: number;
+  paymentConfirmations: number;
+  paymentFailures: number;
 }
 
 export interface UsageSummary {
@@ -92,6 +94,171 @@ export interface CommanderChatResponse {
   stored: boolean;
 }
 
+export type WalletChain = typeof WalletChain[keyof typeof WalletChain];
+
+
+export const WalletChain = {
+  solana: 'solana',
+  ethereum: 'ethereum',
+  base: 'base',
+  polygon: 'polygon',
+} as const;
+
+export interface MemberProfile {
+  handle: string;
+  displayName: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface MemberWallet {
+  id: string;
+  chain: WalletChain;
+  address: string;
+  verifiedAt: string;
+  publicVisible: boolean;
+}
+
+export interface MembershipStatus {
+  active: boolean;
+  /** @nullable */
+  expiresAt: string | null;
+}
+
+export interface MyMemberProfileResponse {
+  profile: MemberProfile | null;
+  wallets: MemberWallet[];
+  membership: MembershipStatus;
+}
+
+export type PublicMemberProfileWalletsItem = {
+  chain: WalletChain;
+  address: string;
+};
+
+export interface PublicMemberProfile {
+  handle: string;
+  displayName: string;
+  wallets: PublicMemberProfileWalletsItem[];
+}
+
+export interface MemberProfileInput {
+  /**
+     * @minLength 3
+     * @maxLength 24
+     * @pattern ^[a-z0-9][a-z0-9_-]*[a-z0-9]$
+     */
+  handle: string;
+  /**
+     * @minLength 2
+     * @maxLength 32
+     */
+  displayName: string;
+}
+
+export interface WalletChallengeInput {
+  chain: WalletChain;
+  /**
+     * @minLength 1
+     * @maxLength 128
+     */
+  address: string;
+}
+
+export interface WalletChallenge {
+  id: string;
+  message: string;
+  expiresAt: string;
+}
+
+export interface WalletVerificationInput {
+  /**
+     * @minLength 32
+     * @maxLength 256
+     */
+  signature: string;
+}
+
+export interface WalletVisibilityInput {
+  publicVisible: boolean;
+}
+
+export type SolPaymentConfigNetwork = typeof SolPaymentConfigNetwork[keyof typeof SolPaymentConfigNetwork];
+
+
+export const SolPaymentConfigNetwork = {
+  devnet: 'devnet',
+  'mainnet-beta': 'mainnet-beta',
+} as const;
+
+export interface SolPaymentConfig {
+  enabled: boolean;
+  network: SolPaymentConfigNetwork;
+  /** @nullable */
+  receiverAddress: string | null;
+}
+
+export interface SolQuoteInput {
+  /**
+     * @minLength 32
+     * @maxLength 64
+     */
+  payerAddress: string;
+}
+
+export type SolPaymentQuoteNetwork = typeof SolPaymentQuoteNetwork[keyof typeof SolPaymentQuoteNetwork];
+
+
+export const SolPaymentQuoteNetwork = {
+  devnet: 'devnet',
+  'mainnet-beta': 'mainnet-beta',
+} as const;
+
+export interface SolPaymentQuote {
+  id: string;
+  payerAddress: string;
+  receiverAddress: string;
+  network: SolPaymentQuoteNetwork;
+  usdCents: number;
+  solUsd: string;
+  amountLamports: string;
+  amountSol: string;
+  feeLamports: string;
+  memo: string;
+  blockhash: string;
+  lastValidBlockHeight: number;
+  priceSource: string;
+  expiresAt: string;
+}
+
+export interface SolPaymentInput {
+  quoteId: string;
+  /**
+     * @minLength 64
+     * @maxLength 128
+     */
+  signature: string;
+}
+
+export type SolPaymentStatusStatus = typeof SolPaymentStatusStatus[keyof typeof SolPaymentStatusStatus];
+
+
+export const SolPaymentStatusStatus = {
+  pending: 'pending',
+  confirmed: 'confirmed',
+  failed: 'failed',
+  expired: 'expired',
+} as const;
+
+export interface SolPaymentStatus {
+  id: string;
+  status: SolPaymentStatusStatus;
+  /** @nullable */
+  confirmedAt: string | null;
+  /** @nullable */
+  message: string | null;
+}
+
 export type GetCommanderUsageParams = {
   /**
    * @minimum 7
@@ -99,3 +266,4 @@ export type GetCommanderUsageParams = {
    */
   days?: number;
 };
+

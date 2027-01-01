@@ -74,7 +74,7 @@ const FAQ: [RegExp, string][] = [
   ],
   [
     /seed phrase|private key|wallet/i,
-    'Never share a seed phrase or private key. This community hub does not connect to wallets, request signatures or handle funds.',
+    'Never share a seed phrase or private key. The member space can verify an address with one ownership-message signature. A member-initiated SOL payment is optional and shown with its network, receiver, exact amount and estimated fee before you approve it in your wallet.',
   ],
 ];
 
@@ -246,6 +246,7 @@ function HomePage() {
             ['Token data', '#token'],
             ['Art Vault', '#studio'],
             ['Community room', '/community'],
+            ['Membership', '/membership'],
             ['Commander', '/commander'],
           ].map(([label, href]) => (
             <Link key={href} href={href} onClick={() => setMenuOpen(false)} data-testid={`link-nav-${href.replace(/[^a-z0-9]+/gi, '-').toLowerCase()}`}>

@@ -7,6 +7,7 @@ A mobile-installable community hub and owner cockpit for the Aldergrove Ape (APE
 - `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
 - `pnpm run typecheck` — full typecheck across all packages
 - `pnpm run build` — typecheck + build all packages
+- `pnpm --filter @workspace/api-server run test` — run wallet, quote, payment-ledger, and development-database tests
 - `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
 - `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
 - Required env: `DATABASE_URL` — Postgres connection string
@@ -25,17 +26,21 @@ A mobile-installable community hub and owner cockpit for the Aldergrove Ape (APE
 
 ## Where things live
 
-- `artifacts/apegrv-ecosystem/` — public landing page, community room, Commander PWA, privacy notes, artwork, manifest, and service worker
-- `artifacts/api-server/src/routes/` — public messages, aggregate usage, owner session, moderation, and local owner guide
+- `artifacts/apegrv-ecosystem/` — public landing page, community room, membership/profile pages, Commander PWA, privacy notes, artwork, manifest, and service worker
+- `artifacts/api-server/src/routes/` — profiles, wallet proofs, SOL membership payments, public messages, aggregate usage, owner session, moderation, and local owner guide
 - `lib/api-spec/openapi.yaml` — source API contract; regenerate clients with the codegen command above
-- `lib/db/src/schema/` — community message, daily aggregate, and short-lived owner login attempt tables
+- `lib/db/src/schema/` — community messages, daily aggregates, wallet challenges/links, memberships, payment quotes/receipts, and short-lived owner login attempts
 - `imports/aldergrove-ape-repo/` — preserved GitHub source snapshot and original project documentation
 - `artifacts/apegrv-ecosystem/src/index.css` — existing brand styles and mobile Commander/community presentation
 
 ## Architecture decisions
 
 - Community messages are public, require a Clerk sign-in to post, and keep a private Clerk account ID only to support author deletion and per-account throttling.
-- Usage analytics store daily event totals only; they do not create unique visitor profiles or store IP addresses, device IDs, page paths, wallet data, or message content.
+- Usage analytics store daily event totals only, including membership payment confirmations and failures; they do not store IP addresses, device IDs, page paths, wallet addresses, individual payment activity, or message content.
+- Member profiles store a public alias and display name. Wallet addresses are proven with a single-use, five-minute message challenge and hidden from public profiles unless the member opts in. The app never stores wallet secrets or delegated authority.
+- A member can explicitly approve one direct SOL transfer for a 30-day membership. The API quotes US$9.99 from Coinbase's public SOL/USD spot price, requires a finalized on-chain transfer to the configured regular wallet recipient, checks the exact amount and quote memo, and rejects reused transaction signatures. Quotes last five minutes; every renewal is manual.
+- Development checkout is configured for Solana devnet only; devnet SOL has no monetary value. Production payment support stays fail-closed unless the production environment explicitly configures `SOLANA_NETWORK=mainnet-beta`, `SOLANA_PAYMENT_RECEIVER`, `SOLANA_PAYMENTS_ENABLED=true`, and a mainnet `SOLANA_RPC_URL`. If the RPC URL contains credentials, store it in Replit Secrets. No production payment or deployment was performed.
+- Wallet signatures are not identity verification. No KYC provider is connected. Existing public areas remain public until the owner defines which services, if any, require membership.
 - The private owner guide is a local FAQ endpoint with an in-memory browser transcript. It does not call an external AI provider or save message text.
 - Commander access requires both Clerk sign-in and `APEGRV_CHAT_PASSWORD`; the API signs an eight-hour, HttpOnly, SameSite=Strict session cookie with `SESSION_SECRET`. Expired passphrase attempt counters are cleared on later Commander access checks.
 - The PWA service worker caches public app-shell assets only and leaves API responses network-only.
@@ -44,12 +49,14 @@ A mobile-installable community hub and owner cockpit for the Aldergrove Ape (APE
 
 - APEGRV project landing page with supplied winter artwork, a read-only market snapshot for the project-supplied Solana mint, a local FAQ, and an Art Vault roadmap placeholder.
 - Public community room: anyone can read; signed-in members can post under a chosen public alias and remove their own posts.
-- Owner Commander: aggregate daily usage, owner-only local guide, and manual removal of public posts.
+- Member space: public alias, non-custodial Solana/Ethereum/Base/Polygon wallet proof, hidden-by-default address visibility, public profile, and explicit SOL-only 30-day membership checkout.
+- Owner Commander: aggregate daily app usage and payment totals, owner-only local guide, and manual removal of public posts. It does not expose wallet addresses or unrelated wallet activity.
 - The PWA manifest includes Community and Commander shortcuts for phone home screens after the app is published.
 
 ## User preferences
 
-- Keep wallet operations read-only. Never request or expose seed phrases or private keys.
+- Keep wallets non-custodial. Never request or expose seed phrases or private keys; do not request token approvals or delegated authority.
+- The only enabled payment action is a member-initiated, explicitly approved SOL membership transfer. Do not add autonomous financial activity or claim devnet transfers are real payments.
 - Do not enable token purchases, NFT minting, treasury custody, profit-sharing, or autonomous financial transactions.
 - Keep human approval for deployments, payments, minting, treasury changes, access-control changes, and public announcements.
 - Protect community privacy and keep the project owner in control of decisions.

@@ -10,6 +10,8 @@ import { queryClient } from '@/lib/query-client';
 import CommunityPage from '@/pages/community';
 import CommanderPage from '@/pages/commander';
 import PrivacyPage from '@/pages/privacy';
+import MembershipPage from '@/pages/membership';
+import PublicMemberPage from '@/pages/member-profile';
 import NotFound from '@/pages/not-found';
 
 const clerkPubKey = publishableKeyFromHost(
@@ -134,6 +136,8 @@ function ClerkRoutes() {
         <Switch>
           <Route path="/" component={HomeRedirect} />
           <Route path="/community" component={CommunityPage} />
+          <Route path="/membership" component={MembershipPage} />
+          <Route path="/members/:handle" component={PublicMemberPage} />
           <Route path="/commander" component={CommanderPage} />
           <Route path="/privacy" component={PrivacyPage} />
           <Route path="/sign-in/*?" component={SignInPage} />

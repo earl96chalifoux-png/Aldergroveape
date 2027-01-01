@@ -38,10 +38,10 @@ async function clearExpiredLoginAttempts() {
 function genericGuideAnswer(message: string): string {
   const question = message.toLowerCase();
   if (/seed phrase|private key|wallet|signature/.test(question)) {
-    return "Never share a seed phrase or private key. This project hub does not connect wallets, request signatures, or handle funds.";
+    return "Never share a seed phrase or private key. Wallet links are non-custodial; a member signs only the clearly described ownership proof or payment in their own wallet. The app never holds signing authority.";
   }
   if (/buy|purchase|price|market cap|investment|trade|profit/.test(question)) {
-    return "I cannot provide a verified trading signal or investment advice. Market data can be delayed or incomplete, and crypto assets are volatile. No purchases or financial actions are enabled here.";
+    return "I cannot provide a verified trading signal or investment advice. Market data can be delayed or incomplete, and crypto assets are volatile. Membership payments require the member to review and approve a SOL transfer; the app never trades or moves funds autonomously.";
   }
   if (/mint|token|solana|address|ed[dD]mp/.test(question)) {
     return "The project-supplied Solana mint is EEdmpR5928RziGhdbnp9r5sKBqke1L4gkY9UuHempump. It has not been independently verified here; compare it with trusted project information and an explorer.";
@@ -58,7 +58,10 @@ function genericGuideAnswer(message: string): string {
   if (/deploy|publish|announce|treasury|access|permission/.test(question)) {
     return "This local project guide cannot deploy, publish announcements, change access, manage a treasury, or make financial decisions. Keep those actions under human approval.";
   }
-  return "I am the local APEGRV project guide, not a direct chat with Replit Agent. I can answer basic project, community, privacy, and read-only token questions. This room does not send messages to an external AI provider, and its transcript is not stored by the app.";
+  if (/member|membership|profile/.test(question)) {
+    return "A member profile uses a public alias. Wallet addresses stay hidden unless the member opts in. A verified one-time SOL payment grants 30 days of membership; this local guide does not collect identity documents.";
+  }
+  return "I am the local APEGRV project guide, not a direct chat with Replit Agent. I can answer basic project, community, privacy, membership, and read-only token questions. This room does not send messages to an external AI provider, and its transcript is not stored by the app.";
 }
 
 router.get("/commander/session", requireClerkUser, async (req, res) => {
@@ -178,6 +181,8 @@ router.get("/commander/usage", requireClerkUser, requireOwnerSession, async (req
       communityOpens: row?.communityOpens ?? 0,
       communityPosts: row?.communityPosts ?? 0,
       ownerChatMessages: row?.ownerChatMessages ?? 0,
+      paymentConfirmations: row?.paymentConfirmations ?? 0,
+      paymentFailures: row?.paymentFailures ?? 0,
     };
   });
   const totals = records.reduce(
@@ -187,8 +192,18 @@ router.get("/commander/usage", requireClerkUser, requireOwnerSession, async (req
       communityOpens: total.communityOpens + row.communityOpens,
       communityPosts: total.communityPosts + row.communityPosts,
       ownerChatMessages: total.ownerChatMessages + row.ownerChatMessages,
+      paymentConfirmations: total.paymentConfirmations + row.paymentConfirmations,
+      paymentFailures: total.paymentFailures + row.paymentFailures,
     }),
-    { date: today, appViews: 0, communityOpens: 0, communityPosts: 0, ownerChatMessages: 0 },
+    {
+      date: today,
+      appViews: 0,
+      communityOpens: 0,
+      communityPosts: 0,
+      ownerChatMessages: 0,
+      paymentConfirmations: 0,
+      paymentFailures: 0,
+    },
   );
 
   res.json({ days, records, totals });
