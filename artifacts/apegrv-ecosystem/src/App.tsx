@@ -355,7 +355,14 @@ function App() {
               <p className="fine">Community project. Crypto assets are volatile. Nothing here is investment advice.</p>
             </div>
             <div className="hero-visual" aria-label="Aldergrove Ape supplied project mark">
-              <div className="hero-disc"><img src="/assets/apegrv-icon.svg" alt="Aldergrove Ape brand mark" /></div>
+              <div className="hero-disc">
+                <img
+                  src="/assets/aldergrove-ape-winter-coin.webp"
+                  alt="Aldergrove Ape winter coin artwork"
+                  decoding="async"
+                  fetchPriority="high"
+                />
+              </div>
               <div className="orbit-label top">EDMONTON<br />BUILT</div>
               <div className="orbit-label bottom">COMMUNITY<br />FIRST</div>
               <div className="visual-caption">APEGRV · ALBERTA, CANADA</div>
@@ -594,20 +601,30 @@ function App() {
         </section>
 
         <section className="community" id="community">
-          <div className="wrap">
-            <p className="eyebrow">APES TOGETHER STRONG</p>
-            <h2>HELP BUILD THE <span>TROOP.</span></h2>
-            <p>Bring ideas, make something funny, help newcomers, and keep project information transparent.</p>
-            <a
-              className="button button-primary"
-              href="https://github.com/earl96chalifoux-png/Aldergroveape"
-              target="_blank"
-              rel="noopener noreferrer"
-              data-testid="link-github-source"
-            >
-              VIEW THE SOURCE ON GITHUB <ArrowUpRight size={15} />
-            </a>
-            <p className="fine">Official social, chat and trading links will be added after they are verified by the project owner.</p>
+          <div className="wrap community-grid">
+            <div className="community-artwork">
+              <img
+                src="/assets/aldergrove-snowy-community.webp"
+                alt="Winter illustration of Aldergrove Ape with an Edmonton city skyline"
+                loading="eager"
+                decoding="async"
+              />
+            </div>
+            <div className="community-copy">
+              <p className="eyebrow">APES TOGETHER STRONG</p>
+              <h2>HELP BUILD THE <span>TROOP.</span></h2>
+              <p>Bring ideas, make something funny, help newcomers, and keep project information transparent.</p>
+              <a
+                className="button button-primary"
+                href="https://github.com/earl96chalifoux-png/Aldergroveape"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-testid="link-github-source"
+              >
+                VIEW THE SOURCE ON GITHUB <ArrowUpRight size={15} />
+              </a>
+              <p className="fine">Official social, chat and trading links will be added after they are verified by the project owner.</p>
+            </div>
           </div>
         </section>
       </main>

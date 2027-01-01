@@ -151,7 +151,7 @@ h1, h2, h3, p { margin-top: 0; }
 .hero-disc { position: relative; z-index: 1; width: min(315px, 74vw); aspect-ratio: 1; padding: 14px; border: 1px solid rgba(232, 213, 163, .58); border-radius: 50%; background: radial-gradient(circle at 50% 40%, #554760, #292139 70%); box-shadow: 0 30px 90px rgba(15, 11, 24, .24); }
 .hero-disc::before, .hero-disc::after { content: ""; position: absolute; inset: -24px; border: 1px dashed rgba(232, 213, 163, .38); border-radius: 50%; transform: rotate(-18deg); }
 .hero-disc::after { inset: -48px; border-style: solid; border-color: rgba(232, 213, 163, .14); transform: rotate(25deg); }
-.hero-disc img { width: 100%; height: 100%; border-radius: 50%; }
+.hero-disc img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
 .orbit-label { position: absolute; z-index: 2; display: grid; place-items: center; border-radius: 50%; background: #e4ca70; color: #30263e; font: 500 10px 'DM Mono', monospace; text-align: center; letter-spacing: .04em; }
 .orbit-label.top { top: 18px; right: 5%; width: 74px; height: 74px; transform: rotate(9deg); }
 .orbit-label.bottom { bottom: 26px; left: 0; width: 88px; height: 88px; background: #668879; color: #fff5e1; transform: rotate(-12deg); }
@@ -236,13 +236,16 @@ h1, h2, h3, p { margin-top: 0; }
 .roadmap-panel h3 { margin: 0 0 10px; font: 600 30px 'Space Grotesk', sans-serif; }
 .roadmap-panel p { max-width: 680px; margin: 0; color: #cec5bb; font-size: 13px; line-height: 1.75; }
 .roadmap-stamp { display: grid; place-items: center; width: 126px; height: 126px; border: 1px solid #e4ca70; border-radius: 50%; color: #e4ca70; font: 500 10px/1.6 'DM Mono', monospace; text-align: center; letter-spacing: .08em; transform: rotate(8deg); }
-.community { padding: 90px 0; color: #f4edda; background: #688779; text-align: center; }
+.community { padding: 92px 0; color: #f4edda; background: radial-gradient(circle at 18% 35%, rgba(103, 48, 161, .36), transparent 35%), linear-gradient(125deg, #11172e, #28203b 66%, #201b30); }
+.community-grid { display: grid; grid-template-columns: .95fr 1.05fr; align-items: center; gap: clamp(34px, 6vw, 82px); }
+.community-artwork { aspect-ratio: 1.24; overflow: hidden; border: 1px solid rgba(196, 92, 255, .65); border-radius: 18px; background: #121126; box-shadow: 0 24px 72px rgba(4, 6, 20, .34); }
+.community-artwork img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
 .community .eyebrow { color: #e7d795; }
-.community h2 { max-width: 750px; margin-inline: auto; }
-.community h2 span { color: #e4ca70; }
-.community > .wrap > p:not(.eyebrow):not(.fine) { max-width: 520px; margin: 0 auto 24px; color: #e1e8df; font-size: 14px; line-height: 1.75; }
+.community h2 { max-width: 750px; }
+.community h2 span { color: #c359f2; }
+.community-copy > p:not(.eyebrow):not(.fine) { max-width: 520px; margin: 0 0 24px; color: #e1e4f0; font-size: 14px; line-height: 1.75; }
 .community .button { background: #e4ca70; color: #30263e; border-color: #e4ca70; }
-.community .fine { color: #d4e0d5; }
+.community .fine { color: #c9c6d7; }
 .footer { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 25px max(24px, calc((100vw - 1160px) / 2)); color: #d6cebf; background: #342a43; font: 9px 'DM Mono', monospace; letter-spacing: .1em; }
 .footer-brand { display: flex; align-items: center; gap: 8px; color: #f0dfae; font: 600 15px 'Space Grotesk', sans-serif; }
 .footer-brand img { width: 26px; height: 26px; border-radius: 8px; }
@@ -288,6 +291,11 @@ h1, h2, h3, p { margin-top: 0; }
   .market-head h3 { font-size: 19px; }
   .roadmap-panel { grid-template-columns: 1fr; gap: 25px; }
   .roadmap-stamp { width: 100px; height: 100px; }
+  .community-grid { grid-template-columns: 1fr; gap: 30px; }
+  .community-artwork { max-width: 520px; margin-inline: auto; }
+  .community-copy { text-align: center; }
+  .community-copy > p:not(.eyebrow):not(.fine) { margin-inline: auto; }
+  .community-copy .button { margin-inline: auto; }
   .footer { flex-wrap: wrap; justify-content: center; padding: 23px 18px; text-align: center; }
 }
 @media (max-width: 430px) {
