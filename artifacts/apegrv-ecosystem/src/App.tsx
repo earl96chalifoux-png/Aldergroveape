@@ -27,7 +27,7 @@ type Pair = {
   chainId?: string;
   baseToken?: { address?: string };
   priceUsd?: string;
-  priceChange?: { h24?: number };
+  priceChange?: { m5?: number; h1?: number; h6?: number; h24?: number };
   liquidity?: { usd?: number };
   volume?: { h24?: number };
   fdv?: number;
@@ -36,6 +36,13 @@ type Pair = {
   url?: string;
 };
 type MarketStatus = 'loading' | 'success' | 'error';
+const MARKET_WINDOWS = [
+  { key: 'm5', label: '5 MIN' },
+  { key: 'h1', label: '1 HOUR' },
+  { key: 'h6', label: '6 HOURS' },
+  { key: 'h24', label: '24 HOURS' },
+] as const;
+type MarketWindowKey = (typeof MARKET_WINDOWS)[number]['key'];
 type MarketSnapshot = {
   price: string;
   change: string;
@@ -45,6 +52,8 @@ type MarketSnapshot = {
   pair: string;
   url?: string;
   changeNumber?: number;
+  windows: Record<MarketWindowKey, number | null>;
+  updatedAt: string;
 } | null;
 
 const FAQ: [RegExp, string][] = [
@@ -116,6 +125,7 @@ function HomePage() {
   const [toast, setToast] = useState('');
   const [marketStatus, setMarketStatus] = useState<MarketStatus>('loading');
   const [marketSnapshot, setMarketSnapshot] = useState<MarketSnapshot>(null);
+  const [selectedMarketWindow, setSelectedMarketWindow] = useState<MarketWindowKey>('h24');
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -183,6 +193,13 @@ function HomePage() {
         pair: pair.dexId || 'Solana',
         url: typeof pair.url === 'string' && pair.url.startsWith('https://') ? pair.url : undefined,
         changeNumber: Number.isFinite(change) ? change : undefined,
+        windows: {
+          m5: Number.isFinite(Number(pair.priceChange?.m5)) ? Number(pair.priceChange?.m5) : null,
+          h1: Number.isFinite(Number(pair.priceChange?.h1)) ? Number(pair.priceChange?.h1) : null,
+          h6: Number.isFinite(Number(pair.priceChange?.h6)) ? Number(pair.priceChange?.h6) : null,
+          h24: Number.isFinite(Number(pair.priceChange?.h24)) ? Number(pair.priceChange?.h24) : null,
+        },
+        updatedAt: new Date().toISOString(),
       });
       setMarketStatus('success');
     } catch (error) {
@@ -221,6 +238,11 @@ function HomePage() {
   }
 
   const statusLabel = 'LOCAL GUIDE';
+  const selectedTrend = marketSnapshot?.windows[selectedMarketWindow] ?? null;
+  const selectedTrendLabel =
+    selectedTrend === null
+      ? '—'
+      : `${selectedTrend > 0 ? '+' : ''}${selectedTrend.toFixed(2)}%`;
 
   return (
     <div className="site-shell">
@@ -453,11 +475,43 @@ function HomePage() {
                   </div>
                 ))}
               </div>
+              <div className="market-trend" aria-label="Historical market trend">
+                <div className="market-trend-reading">
+                  <p className="tag">HISTORICAL CHANGE · NOT A FORECAST</p>
+                  <strong
+                    className={selectedTrend === null ? '' : selectedTrend >= 0 ? 'positive' : 'negative'}
+                    data-testid="text-selected-market-trend"
+                  >
+                    {selectedTrendLabel}
+                  </strong>
+                  <span>{MARKET_WINDOWS.find((window) => window.key === selectedMarketWindow)?.label}</span>
+                </div>
+                <div className="market-window-picker" role="group" aria-label="Choose a market time window">
+                  {MARKET_WINDOWS.map((window) => {
+                    const value = marketSnapshot?.windows[window.key] ?? null;
+                    return (
+                      <button
+                        className={selectedMarketWindow === window.key ? 'selected' : ''}
+                        key={window.key}
+                        type="button"
+                        aria-pressed={selectedMarketWindow === window.key}
+                        onClick={() => setSelectedMarketWindow(window.key)}
+                        data-testid={`button-market-window-${window.key}`}
+                      >
+                        <span>{window.label}</span>
+                        <strong className={value === null ? '' : value >= 0 ? 'positive' : 'negative'}>
+                          {value === null ? '—' : `${value > 0 ? '+' : ''}${value.toFixed(2)}%`}
+                        </strong>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
               <p className={`market-status ${marketStatus === 'success' ? 'success' : marketStatus === 'error' ? 'error' : ''}`} role="status" data-testid="status-market-data">
                 {marketStatus === 'loading'
                   ? 'Fetching public market data from DexScreener…'
                   : marketStatus === 'success'
-                    ? 'Updated from DexScreener. Showing the matching Solana pair with the highest reported liquidity.'
+                    ? `DexScreener · matching Solana pair with highest reported liquidity · updated ${marketSnapshot ? new Date(marketSnapshot.updatedAt).toLocaleString() : 'timestamp unavailable'}`
                     : 'Live data unavailable. No matching pair or provider error; check the mint independently.'}
               </p>
               <a
@@ -470,7 +524,7 @@ function HomePage() {
                 OPEN DEXSCREENER PAIRS <ExternalLink size={14} />
               </a>
               <p className="fine">
-                Public third-party data can be delayed, incomplete or spoofed. Data is not investment advice or a trading signal. Confirm the mint and pair independently.
+                Price changes are provider-reported historical windows, not predictions. Public third-party data can be delayed, incomplete or spoofed. This is not investment advice or a trading signal; confirm the mint and pair independently.
               </p>
             </div>
           </div>

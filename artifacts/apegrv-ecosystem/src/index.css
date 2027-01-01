@@ -233,6 +233,21 @@ h1, h2, h3, p { margin-top: 0; }
 .market-status.error { color: #a04740; }
 .market-status.error::before { background: #b35047; }
 .market-source { display: inline-flex; align-items: center; gap: 7px; margin-top: 8px; color: #536e60; font: 500 10px 'DM Mono', monospace; letter-spacing: .07em; text-decoration: none; }
+.market-trend { display: grid; grid-template-columns: minmax(150px, .7fr) minmax(0, 2fr); align-items: stretch; gap: 16px; margin-top: 18px; padding: 16px; border: 1px solid #e1d7c5; background: #f3eedf; }
+.market-trend-reading { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 7px; }
+.market-trend-reading .tag { margin: 0; line-height: 1.5; }
+.market-trend-reading strong { color: #342a43; font: 600 25px 'Space Grotesk', sans-serif; }
+.market-trend-reading strong.positive { color: #4e8265; }
+.market-trend-reading strong.negative { color: #b35047; }
+.market-trend-reading span { color: #827a85; font: 9px 'DM Mono', monospace; letter-spacing: .1em; }
+.market-window-picker { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.market-window-picker button { display: grid; align-content: center; gap: 7px; min-width: 0; min-height: 62px; padding: 10px; border: 1px solid #d7cbb6; border-radius: 5px; color: #756c7a; background: #faf7ed; text-align: left; cursor: pointer; }
+.market-window-picker button:hover,.market-window-picker button:focus-visible { border-color: #8c7aab; outline: 2px solid #b5a7cd; outline-offset: 2px; }
+.market-window-picker button.selected { border-color: #7c6b9b; background: #eae3f2; color: #4f4266; }
+.market-window-picker button span { font: 9px 'DM Mono', monospace; letter-spacing: .07em; }
+.market-window-picker button strong { color: #342a43; font: 600 13px 'Space Grotesk', sans-serif; }
+.market-window-picker button strong.positive { color: #4e8265; }
+.market-window-picker button strong.negative { color: #b35047; }
 .roadmap-section { padding-top: 98px; padding-bottom: 104px; }
 .roadmap-panel { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 40px; padding: clamp(26px, 5vw, 54px); border: 1px solid #cfc3ac; background: #342a43; color: #f4edda; }
 .roadmap-panel h3 { margin: 0 0 10px; font: 600 30px 'Space Grotesk', sans-serif; }
@@ -290,6 +305,7 @@ h1, h2, h3, p { margin-top: 0; }
   .chat-messages { height: 270px; }
   .token-intro, .mint-card, .market-panel { padding: 21px; }
   .market-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .market-trend { grid-template-columns: 1fr; }
   .market-head h3 { font-size: 19px; }
   .roadmap-panel { grid-template-columns: 1fr; gap: 25px; }
   .roadmap-stamp { width: 100px; height: 100px; }
@@ -310,6 +326,9 @@ h1, h2, h3, p { margin-top: 0; }
   .market-head h3 { font-size: 16px; }
   .market-grid { column-gap: 14px; }
   .market-metric strong { font-size: 16px; }
+  .market-window-picker { gap: 6px; }
+  .market-window-picker button { padding: 8px 7px; }
+  .market-window-picker button span { font-size: 8px; }
   .chat-state { max-width: 42%; font-size: 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
