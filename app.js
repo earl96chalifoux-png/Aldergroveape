@@ -4,7 +4,7 @@ const form=document.querySelector('#chat-form'),input=document.querySelector('#c
 const replies=[
 [/what is apegrv|what is aldergrove/i,"APEGRV is the Aldergrove Ape community project, inspired by Edmonton pride, winter grit and meme culture. This site is an early ecosystem prototype."],
 [/build|ecosystem|what.*building/i,"The starter ecosystem includes this project hub, an AI guide prototype, a place for verified token information, and future community tools. The next step is connecting real services safely."],
-[/token|mint|address|pump/i,"The promotion artwork references Pump.fun and Solana, but this repository does not yet contain a verified mint address. Always verify the exact address through an official project channel before interacting."],
+[/token|mint|address|pump/i,"The project owner supplied this Solana mint address: EEdmpR5928RziGhdbnp9r5sKBqke1L4gkY9UuHempump. It is displayed as project-supplied, not independently verified. Check it on Solscan and confirm through the project's trusted official channels before trading or connecting a wallet."],
 [/buy|price|market cap|investment/i,"I can't verify live price, liquidity or market cap from this demo. Crypto is risky and volatile; check independent on-chain sources and never invest money you can't afford to lose."],
 [/community|join|troop/i,"The troop grows through memes, useful contributions, transparent updates and welcoming newcomers. Official community links will be added after verification."]
 ];
