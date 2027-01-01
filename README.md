@@ -28,6 +28,10 @@ The browser chat supports a real hosted AI endpoint. The Cloudflare Worker in `w
 
 The Worker validates request shape and size, limits conversation history, uses a fixed project safety prompt, returns no-store responses, and does not expose wallet or transaction tools. Configure provider billing/usage limits in your OpenAI account. This initial Worker does not implement persistent per-user rate limiting; add Cloudflare rate limiting before public promotion.
 
+## Art, payments and supervised automation
+
+See [`docs/AUTONOMOUS-ECOSYSTEM.md`](docs/AUTONOMOUS-ECOSYSTEM.md) for the capability model, safety boundaries, Solana Pay checkout plan, Metaplex Core NFT launch plan and required owner decisions. The Art Vault page is a roadmap only; there is no active payment checkout or NFT mint yet.
+
 ## Run locally
 
 Open `index.html` in a browser, or serve the folder with any static web server.
