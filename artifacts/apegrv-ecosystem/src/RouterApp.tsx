@@ -14,6 +14,7 @@ import MembershipPage from '@/pages/membership';
 import PublicMemberPage from '@/pages/member-profile';
 import NotFound from '@/pages/not-found';
 import MarketPage from '@/pages/market';
+import OwnerPage from '@/pages/owner';
 
 const clerkPubKey = publishableKeyFromHost(
   window.location.hostname,
@@ -141,6 +142,7 @@ function ClerkRoutes() {
           <Route path="/members/:handle" component={PublicMemberPage} />
           <Route path="/commander" component={CommanderPage} />
           <Route path="/market" component={MarketPage} />
+          <Route path="/owner" component={OwnerPage} />
           <Route path="/privacy" component={PrivacyPage} />
           <Route path="/sign-in/*?" component={SignInPage} />
           <Route path="/sign-up/*?" component={SignUpPage} />

@@ -270,6 +270,7 @@ function HomePage() {
             ['Art Vault', '#studio'],
             ['Community room', '/community'],
             ['Membership', '/membership'],
+            ['Owner & builder', '/owner'],
             ['Commander', '/commander'],
           ].map(([label, href]) => (
             <Link key={href} href={href} onClick={() => setMenuOpen(false)} data-testid={`link-nav-${href.replace(/[^a-z0-9]+/gi, '-').toLowerCase()}`}>

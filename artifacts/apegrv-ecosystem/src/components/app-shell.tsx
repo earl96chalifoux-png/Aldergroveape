@@ -36,6 +36,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           <Link href="/community" onClick={() => setMenuOpen(false)} className={location === '/community' ? 'active' : ''} data-testid="link-nav-community">Community room</Link>
           <Link href="/market" onClick={() => setMenuOpen(false)} className={location === '/market' ? 'active' : ''} data-testid="link-nav-market"><BarChart3 size={14} /> Market desk</Link>
           <Link href="/membership" onClick={() => setMenuOpen(false)} className={location === '/membership' ? 'active' : ''} data-testid="link-nav-membership"><UserRound size={14} /> Membership</Link>
+          <Link href="/owner" onClick={() => setMenuOpen(false)} className={location === '/owner' ? 'active' : ''} data-testid="link-nav-owner">Owner &amp; builder</Link>
           <Link href="/commander" onClick={() => setMenuOpen(false)} className={location === '/commander' ? 'active' : ''} data-testid="link-nav-commander"><Shield size={14} /> Commander</Link>
         </nav>
         <div className="hub-account">
