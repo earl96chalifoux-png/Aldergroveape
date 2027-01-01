@@ -41,7 +41,7 @@ export default {
     if (allowedOrigin !== '*' && requestOrigin !== allowedOrigin) {
       return json({ error: 'Origin not allowed.' }, 403, allowedOrigin);
     }
-    if (request.method === 'OPTIONS') return json({}, 204, allowedOrigin);
+    if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: { 'access-control-allow-origin': allowedOrigin, 'access-control-allow-methods': 'POST, OPTIONS', 'access-control-allow-headers': 'content-type', 'vary': 'Origin' } });
     if (request.method !== 'POST') return json({ error: 'Use POST.' }, 405, allowedOrigin);
     if (!env.OPENAI_API_KEY) return json({ error: 'AI service is not configured by the operator.' }, 503, allowedOrigin);
     const length = Number(request.headers.get('content-length') || 0);
