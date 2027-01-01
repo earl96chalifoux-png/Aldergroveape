@@ -14,6 +14,20 @@ A dark, purple-and-neon starter hub for the Aldergrove Ape community, inspired b
 - Mobile navigation and prompt chips
 - No wallet connection, transaction signing, trading, or custody functionality
 
+## Hosted APE AI backend
+
+The browser chat supports a real hosted AI endpoint. The Cloudflare Worker in `worker/` proxies requests to the OpenAI Responses API so the provider key is never shipped to the browser.
+
+1. Create a Cloudflare Workers project and install Wrangler (`npm install -g wrangler`).
+2. From the `worker/` directory, run `wrangler login`.
+3. Set `OPENAI_API_KEY` as a Worker secret: `wrangler secret put OPENAI_API_KEY` (paste the key only into the secure Wrangler prompt; never commit it).
+4. Edit `worker/wrangler.toml` and set `ALLOWED_ORIGIN` to the exact deployed website origin (for example, your `https://<owner>.github.io` origin). Do not leave the example value.
+5. Deploy with `wrangler deploy` and copy the Worker URL.
+6. In `index.html`, set the `apegrv-ai-endpoint` meta tag content to `https://YOUR-WORKER.workers.dev/` and commit the change.
+7. Reload the site. The chat will use hosted AI; if no endpoint is configured it stays in local fallback mode.
+
+The Worker validates request shape and size, limits conversation history, uses a fixed project safety prompt, returns no-store responses, and does not expose wallet or transaction tools. Configure provider billing/usage limits in your OpenAI account. This initial Worker does not implement persistent per-user rate limiting; add Cloudflare rate limiting before public promotion.
+
 ## Run locally
 
 Open `index.html` in a browser, or serve the folder with any static web server.
