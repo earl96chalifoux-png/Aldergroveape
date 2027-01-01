@@ -22,9 +22,17 @@ This is a static site and can be published with GitHub Pages:
 2. Choose **Deploy from a branch**.
 3. Select `main` and `/ (root)`, then save.
 
-## Before enabling token features
+## Token address supplied by project owner
 
-The promotional artwork references Pump.fun and Solana, but no verified mint address was supplied. Do not invent or infer a contract/mint address. Before adding live token data, buy links, wallet features, or price charts:
+Solana mint address provided in the project chat:
+
+`EEdmpR5928RziGhdbnp9r5sKBqke1L4gkY9UuHempump`
+
+Explorer: https://solscan.io/token/EEdmpR5928RziGhdbnp9r5sKBqke1L4gkY9UuHempump
+
+This address is recorded as **project-supplied, not independently verified**. Confirm it through trusted official project channels and inspect the on-chain token metadata before treating it as canonical.
+
+Before adding live token data, buy links, wallet features, or price charts:
 - Confirm the exact mint address from the project owner.
 - Verify it independently on Solana explorers and the official launch venue.
 - Add official social/community links and a clear source-of-truth page.
