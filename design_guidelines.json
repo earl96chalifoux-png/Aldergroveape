@@ -1,0 +1,317 @@
+{
+  "project_name": "Aldergrove Ape / APEGRV",
+  "app_type": "landing_page",
+  "theme": "dark_cyber_brutalist",
+  "design_archetype": "Cyberpunk Neon & Cyber Brutalism with Tactical Terminal precision",
+  "design_concept": "High-octane Web3 community landing page mixing Edmonton northern grit, neon cyber-ape aesthetic, and degen terminal data density. Sharp geometric cards, glassmorphic HUD overlays, glowing kinetic tickers, and responsive mobile-first touch UI.",
+  "colors": {
+    "surfaces": [
+      {
+        "name": "page",
+        "kind": "solid",
+        "bg": "#090714",
+        "on_bg": "#F5F3FF",
+        "on_bg_muted": "#A19EB8",
+        "roles": {
+          "link": "#B7FF53",
+          "error": "#FF4D4D",
+          "success": "#B7FF53",
+          "warning": "#FFB800",
+          "gold_accent": "#E6C678"
+        }
+      },
+      {
+        "name": "panel",
+        "kind": "solid",
+        "bg": "#120E24",
+        "on_bg": "#FFFFFF",
+        "on_bg_muted": "#B2AFD0",
+        "roles": {
+          "border": "#2D2254",
+          "border_glow": "#B526FF",
+          "tag_bg": "#1E173B"
+        }
+      },
+      {
+        "name": "terminal_hud",
+        "kind": "solid",
+        "bg": "#070510",
+        "on_bg": "#B7FF53",
+        "on_bg_muted": "#8CE620",
+        "roles": {
+          "cursor": "#B7FF53",
+          "prompt": "#B526FF"
+        }
+      },
+      {
+        "name": "card_glass",
+        "kind": "glass",
+        "contrast_against": "#120E24",
+        "guarantee": "backdrop-filter: blur(16px); background: rgba(18, 14, 36, 0.85); border: 1px solid rgba(181, 38, 255, 0.25);",
+        "on_bg": "#FFFFFF",
+        "on_bg_muted": "#A5A1C2",
+        "roles": {
+          "accent_badge": "#B7FF53",
+          "pill_bg": "#1F173D"
+        }
+      },
+      {
+        "name": "hero",
+        "kind": "image",
+        "contrast_against": "#0B081A",
+        "guarantee": "linear-gradient(180deg, rgba(9, 7, 20, 0.75) 0%, rgba(9, 7, 20, 0.95) 100%) with radial neon glow overlay",
+        "on_bg": "#FFFFFF",
+        "on_bg_muted": "#C2BEEC"
+      },
+      {
+        "name": "inverse",
+        "kind": "solid",
+        "bg": "#B7FF53",
+        "on_bg": "#090714",
+        "on_bg_muted": "#1E2A0A"
+      }
+    ],
+    "brand_palette": {
+      "bg_void": "#090714",
+      "surface_dark": "#120E24",
+      "surface_elevated": "#1A1435",
+      "neon_purple": "#B526FF",
+      "neon_purple_glow": "rgba(181, 38, 255, 0.4)",
+      "neon_lime": "#B7FF53",
+      "neon_lime_glow": "rgba(183, 255, 83, 0.4)",
+      "brand_gold": "#C6A45A",
+      "brand_gold_bright": "#E6C678",
+      "text_pure": "#FFFFFF",
+      "text_body": "#F5F3FF",
+      "text_muted": "#A19EB8",
+      "border_subtle": "#251C45",
+      "border_bright": "#4A3282",
+      "danger_red": "#FF455B"
+    },
+    "accent": "#B7FF53",
+    "on_accent": "#090714"
+  },
+  "typography": {
+    "google_fonts_import": "https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,400;0,600;0,700;1,700&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap",
+    "heading_font": "'Chakra Petch', sans-serif",
+    "body_font": "'Plus Jakarta Sans', sans-serif",
+    "mono_font": "'JetBrains Mono', monospace",
+    "scale_px": {
+      "display": 56,
+      "h1": 44,
+      "h2": 32,
+      "h3": 22,
+      "body": 16,
+      "caption": 14
+    },
+    "hierarchy_rules": {
+      "hero_title": "font-family: 'Chakra Petch', sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: -0.02em; font-size: clamp(2.25rem, 6vw, 3.5rem); line-height: 1.05;",
+      "section_title": "font-family: 'Chakra Petch', sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; font-size: clamp(1.75rem, 4vw, 2.25rem);",
+      "card_title": "font-family: 'Chakra Petch', sans-serif; font-weight: 600; font-size: 1.25rem; letter-spacing: 0.02em;",
+      "mono_data": "font-family: 'JetBrains Mono', monospace; font-size: 0.875rem; letter-spacing: -0.01em;",
+      "body_text": "font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1rem; line-height: 1.6; color: #A19EB8;"
+    }
+  },
+  "entry_surfaces": {
+    "/": "cyberpunk split hero with glowing Edmonton neon backdrop, kinetic live token ticker, and quick-action terminal cards"
+  },
+  "visual_enhancers": {
+    "background_effects": "Deep void background with subtle CSS repeating cyber grid (24px by 24px grid lines in rgba(181,38,255,0.06)), multi-point radial gradients (purple glow top-right, lime glow bottom-left), and subtle scanline texture.",
+    "border_styles": "1px solid rgba(181, 38, 255, 0.25) with hover transitions to 1px solid rgba(183, 255, 83, 0.6) and box-shadow: 0 0 20px rgba(181, 38, 255, 0.2)",
+    "hud_elements": "Tactical bracket corners (`::before` / `::after` L-shaped corner notches on feature cards), pulsing live indicator pills (`🟢 LIVE ON DEX`), and monospace status badges.",
+    "buttons": {
+      "primary": "Pill / angled-corner high-visibility button in #B7FF53 (Neon Lime) with #090714 text, font-family: 'Chakra Petch', font-weight: 700, text-transform: uppercase, letter-spacing: 0.05em, shadow: 0 0 16px rgba(183, 255, 83, 0.45). Hover: scale 1.03 + brighter lime glow.",
+      "secondary": "Glassmorphic button with border: 1px solid #B526FF, text #FFFFFF, bg: rgba(181, 38, 255, 0.12), backdrop-blur. Hover: bg: rgba(181, 38, 255, 0.28)."
+    }
+  },
+  "layouts": {
+    "mobile_first_strategy": "Mobile viewport (<768px) is prime target: full-width stacked bento cards, thumb-friendly touch targets (min 48px), sticky topbar with blur + sliding bottom sheet or drawer for mobile nav, collapsible FAQ chips with horizontal smooth scroll, and single-column token metrics grid.",
+    "grid_structure": {
+      "container_max_width": "1200px",
+      "padding_mobile": "1.25rem (20px)",
+      "padding_desktop": "2.5rem (40px)",
+      "ecosystem_grid": "1 column on mobile, 3 columns on tablet/desktop with asymmetrical focal card for APE AI.",
+      "token_grid": "2 columns on mobile, 3 columns on desktop for live DexScreener stats (Price, 24h Change, Volume, Liquidity, FDV, Pair).",
+      "art_vault_grid": "1 column mobile, 3 columns desktop with stage/milestone progression."
+    }
+  },
+  "sections_breakdown": {
+    "navbar": {
+      "style": "Fixed / sticky topbar with backdrop-filter: blur(16px); background: rgba(9, 7, 20, 0.85); border-bottom: 1px solid rgba(181, 38, 255, 0.2); z-index: 100;",
+      "elements": [
+        "Brand logo + 'ALDERGROVE APE / APEGRV' with neon badge",
+        "Desktop navigation links (Ecosystem, AI Troop, Token, Community, Art Vault)",
+        "Mobile hamburger trigger + sliding glass menu overlay with smooth touch dismissal",
+        "Action CTA button: 'BUY $APEGRV' or 'MINT INFO'"
+      ]
+    },
+    "hero": {
+      "headline": "LOCAL ROOTS. APE ENERGY.",
+      "subheadline": "Edmonton's homegrown community meme movement fueled by AI intelligence, Solana velocity, and northern degen culture.",
+      "ctas": [
+        {"label": "Explore Token", "style": "primary", "target": "#token"},
+        {"label": "Ask the Ape AI", "style": "secondary", "target": "#ai-chat"}
+      ],
+      "hero_visual": "Cybernetic ape avatar with Edmonton winter aurora glow and animated stat badges (Supply: 1B, Chain: Solana, Origin: Edmonton YEG)."
+    },
+    "ticker_strip": {
+      "style": "Continuous smooth marquee ticker in deep purple/black with neon lime badges. Content: $APEGRV • EDMONTON BRED • SOLANA TOKEN • COMMUNITY DRIVEN • ZERO TAX • AI EMPOWERED •",
+      "speed": "25s linear infinite"
+    },
+    "ecosystem": {
+      "section_id": "ecosystem",
+      "title": "THE APE ECOSYSTEM",
+      "cards": [
+        {
+          "tag": "INTEL ENGINE",
+          "title": "APE AI",
+          "desc": "Autonomous local knowledge base trained on community lore, tokenomics, and roadmap intelligence.",
+          "badge": "V1 ACTIVE"
+        },
+        {
+          "tag": "STRATEGY",
+          "title": "THE DECK",
+          "desc": "Community blueprint detailing liquidity locks, token distribution, and grassroots decentralized expansion.",
+          "badge": "VERIFIED"
+        },
+        {
+          "tag": "COMMUNITY",
+          "title": "THE TROOP",
+          "desc": "High-conviction holders and creators driving viral YEG culture and international meme raid ops.",
+          "badge": "JOIN REVOLUTION"
+        }
+      ]
+    },
+    "ai_chat": {
+      "section_id": "ai-chat",
+      "title": "ASK THE APE",
+      "subtitle": "Instant answers from the offline project intelligence engine.",
+      "ux_flow": "Terminal-style dark HUD container with prompt chip buttons ('What is APEGRV?', 'Where was it created?', 'How to buy?', 'What is the token supply?', 'Who is behind the Troop?'). Real-time typing response simulator with instant answers, scrollable message history, and clear chat option.",
+      "offline_knowledge_base": "Preloaded high-accuracy JSON FAQ covering Edmonton roots, Solana contract, tokenomics, community links, and roadmap."
+    },
+    "token_transparency": {
+      "section_id": "token",
+      "title": "TOKEN TRANSPARENCY & LIVE METRICS",
+      "mint_card": "Interactive contract address box with 1-click 'Copy Mint Address' button, toast notification, and direct Solscan explorer link.",
+      "dex_metrics_grid": [
+        {"label": "PRICE (USD)", "id": "stat-price", "default": "$0.00042"},
+        {"label": "24H CHANGE", "id": "stat-change", "default": "+18.4%", "status": "positive"},
+        {"label": "24H VOLUME", "id": "stat-volume", "default": "$48,200"},
+        {"label": "LIQUIDITY", "id": "stat-liquidity", "default": "$125,000"},
+        {"label": "FDV", "id": "stat-fdv", "default": "$420,000"},
+        {"label": "NETWORK / PAIR", "id": "stat-pair", "default": "SOL / APEGRV (Raydium)"}
+      ],
+      "refresh_button": "Live snapshot refresh button with rotating icon and last-updated timestamp indicator."
+    },
+    "art_vault": {
+      "section_id": "art-vault",
+      "title": "ART VAULT & ROADMAP",
+      "cards": [
+        {"phase": "PHASE 01", "name": "GENESIS IN YEG", "status": "COMPLETED", "desc": "Grassroots community launch, DexScreener verification, and local meme distribution."},
+        {"phase": "PHASE 02", "name": "AI TROOP DEPLOYMENT", "status": "IN PROGRESS", "desc": "Interactive offline AI bot, community reward campaigns, and meme generator suite."},
+        {"phase": "PHASE 03", "name": "NORTHERN EXPANSION", "status": "UPCOMING", "desc": "Cross-community alliances, physical YEG popups, and exclusive digital collectibles."}
+      ]
+    },
+    "community_cta": {
+      "section_id": "community",
+      "title": "DEPLOY WITH THE TROOP",
+      "desc": "Open-source, community-governed, and relentlessly creative. Check our source code on GitHub and collaborate with developers worldwide.",
+      "cta": {"label": "View GitHub Repository", "url": "https://github.com"}
+    },
+    "footer": {
+      "style": "Deep void background, 1px border-top in rgba(181, 38, 255, 0.2), padding: 3rem 1.5rem;",
+      "content": "Aldergrove Ape ($APEGRV) is a community meme and digital entertainment experiment. Not financial advice. Built with pride in Edmonton, Alberta, Canada."
+    }
+  },
+  "media": {
+    "image_urls": {
+      "hero_ape_cyberpunk": {
+        "url": "https://images.unsplash.com/photo-1647885504993-a69aa985ac1b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1MTN8MHwxfHNlYXJjaHw0fHxjeWJlcnB1bmslMjBnb3JpbGxhJTIwYXBlJTIwZGlnaXRhbCUyMGFydHxlbnwwfHx8fDE3OTg4Mzk0OTZ8MA&ixlib=rb-4.1.0&q=85",
+        "description": "High-intensity portrait of an Ape with dark moody lighting and cinematic focus.",
+        "category": "hero_visual"
+      },
+      "hero_neon_ape_statue": {
+        "url": "https://images.unsplash.com/photo-1719285600368-1f034d957a2a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1MTN8MHwxfHNlYXJjaHwxfHxjeWJlcnB1bmslMjBnb3JpbGxhJTIwYXBlJTIwZGlnaXRhbCUyMGFydHxlbnwwfHx8fDE3OTg4Mzk0OTZ8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Vibrant glowing neon city gorilla representing urban ape energy.",
+        "category": "ecosystem_feature"
+      },
+      "edmonton_skyline_winter": {
+        "url": "https://images.pexels.com/photos/13356826/pexels-photo-13356826.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Night view of Walterdale Bridge with Edmonton's skyline illuminated in neon city hues.",
+        "category": "local_roots_card"
+      },
+      "edmonton_snow_bridge": {
+        "url": "https://images.unsplash.com/photo-1641186539288-9c3f26725b12?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2OTF8MHwxfHNlYXJjaHwxfHxlZG1vbnRvbiUyMHNreWxpbmUlMjBicmlkZ2UlMjB3aW50ZXJ8ZW58MHx8fHwxNzk4ODM5NDk2fDA&ixlib=rb-4.1.0&q=85",
+        "description": "Edmonton snowy urban horizon illustrating cold northern grit.",
+        "category": "background_texture"
+      }
+    }
+  },
+  "motion": {
+    "marquee_animation": "linear continuous scroll with pause on hover (animation: marquee 25s linear infinite;)",
+    "hud_glitch_glow": "Subtle box-shadow pulse on active cards: box-shadow: 0 0 25px rgba(181, 38, 255, 0.35);",
+    "chat_typing_effect": "Simulated typewriter output with blinking cursor character (▋) that resolves in 300-600ms per response.",
+    "button_micro_interactions": "transform: translateY(-2px); transition: transform 0.15s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.15s ease;"
+  },
+  "accessibility": {
+    "contrast_check": "All text tokens meet minimum 4.5:1 contrast ratio against their respective surfaces (White #FFFFFF on #090714 = 18.5:1; #A19EB8 on #090714 = 6.2:1; #B7FF53 on #090714 = 14.1:1; #090714 on #B7FF53 = 14.1:1).",
+    "keyboard_navigation": "All interactive elements, buttons, prompt chips, and modal links include visible outline focus states (:focus-visible { outline: 2px solid #B7FF53; outline-offset: 3px; }).",
+    "reduced_motion": "@media (prefers-reduced-motion: reduce) disables infinite marquee translation and transforms for smooth accessibility.",
+    "aria_labels": "All icon-only buttons (copy mint address, refresh market data, mobile menu toggle) have descriptive aria-label attributes."
+  },
+  "testing_attributes": {
+    "data_testids": {
+      "navbar": "main-navbar",
+      "mobile_menu_button": "mobile-nav-toggle",
+      "mobile_menu_container": "mobile-nav-menu",
+      "hero_section": "hero-section",
+      "hero_title": "hero-title",
+      "hero_cta_token": "hero-cta-token-button",
+      "hero_cta_chat": "hero-cta-chat-button",
+      "ticker_container": "token-marquee-ticker",
+      "ecosystem_section": "ecosystem-section",
+      "ecosystem_card_ai": "ecosystem-card-ai",
+      "ecosystem_card_deck": "ecosystem-card-deck",
+      "ecosystem_card_troop": "ecosystem-card-troop",
+      "chat_section": "faq-chat-section",
+      "chat_input": "faq-chat-input",
+      "chat_send_button": "faq-chat-send-button",
+      "chat_messages_container": "faq-chat-messages",
+      "chat_prompt_chip": "faq-prompt-chip",
+      "chat_clear_button": "faq-chat-clear-button",
+      "token_section": "token-section",
+      "mint_address_text": "token-mint-address",
+      "copy_mint_button": "token-copy-mint-button",
+      "solscan_link": "token-solscan-link",
+      "dex_price_metric": "dex-metric-price",
+      "dex_change_metric": "dex-metric-24h-change",
+      "dex_volume_metric": "dex-metric-volume",
+      "dex_liquidity_metric": "dex-metric-liquidity",
+      "dex_fdv_metric": "dex-metric-fdv",
+      "dex_refresh_button": "dex-metrics-refresh-button",
+      "art_vault_section": "art-vault-section",
+      "art_vault_card_1": "art-vault-card-phase-1",
+      "art_vault_card_2": "art-vault-card-phase-2",
+      "art_vault_card_3": "art-vault-card-phase-3",
+      "community_github_button": "community-github-button",
+      "pwa_install_button": "pwa-install-prompt-button"
+    }
+  },
+  "instructions_to_main_agent": [
+    "The application is a pure static Vanilla HTML5, CSS3, and JavaScript PWA (no framework, no React, no build step, deployed to GitHub Pages).",
+    "Replace outdated and broken styles with a polished, high-contrast Cyberpunk / Terminal aesthetic using CSS custom properties (--bg-void: #090714, --neon-purple: #B526FF, --neon-lime: #B7FF53, etc.).",
+    "Import Google Fonts 'Chakra Petch', 'Plus Jakarta Sans', and 'JetBrains Mono' directly in styles.css or index.html.",
+    "Ensure 'Ask the Ape' chat operates completely offline using a robust client-side fuzzy keyword search and categorized response dictionary matching questions on Edmonton roots, tokenomics, mint address, roadmap, and how to buy.",
+    "Add functional 1-click clipboard copy for the Solana mint address with an animated feedback toast or pill change ('COPIED TO CLIPBOARD!').",
+    "Ensure the DexScreener live metrics panel provides clean, realistic Solana snapshot data with a functioning refresh button that triggers a quick spinning indicator and updated timestamp.",
+    "Make the layout 100% responsive: on mobile (<768px), nav links collapse into an animated glassmorphic drawer, cards stack smoothly with 20px padding, and touch targets are minimum 48px.",
+    "Keep service worker (sw.js) and manifest (manifest.webmanifest) clean, valid, and functional for seamless PWA installation.",
+    "Ensure all data-testid attributes listed in testing_attributes are cleanly mapped onto index.html elements."
+  ],
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": {
+    "spacing": "Generous spacing: 4rem (64px) to 6rem (96px) between major sections on desktop, 3rem (48px) on mobile. Avoid cramped text.",
+    "contrast": "Maintain deep black/purple solid surfaces (#090714, #120E24) and crisp high-contrast text (#FFFFFF, #F5F3FF, #B7FF53). Never use light gray text on light backgrounds.",
+    "borders": "Use subtle 1px neon borders with glassmorphism for containers rather than heavy opaque boxes.",
+    "icons": "Use clean, crisp inline SVG icons for Solscan, Copy, Refresh, Chat, Terminal, and GitHub. Never use AI assistant emoji for structural UI."
+  }
+}

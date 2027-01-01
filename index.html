@@ -1,10 +1,199 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090714"><meta name="description" content="Aldergrove Ape — Edmonton-born community and AI ecosystem."><meta name="apegrv-ai-endpoint" content=""><title>APEGRV | Aldergrove Ape</title><link rel="stylesheet" href="styles.css"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/apegrv-icon.svg" type="image/svg+xml"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="APEGRV"></head>
-<body><div class="noise"></div><header class="topbar"><a class="brand" href="#"><span class="crown">♛</span> APEGRV</a><nav><a href="#ecosystem">Ecosystem</a><a href="#terminal">AI Troop</a><a href="#token">Token</a><a href="#community">Community</a><a href="#studio">Art Vault</a></nav><a class="pill" href="#community">JOIN THE TROOP ↗</a><button class="menu" aria-label="Toggle navigation">☰</button></header>
-<main><section class="hero"><div class="hero-copy"><p class="eyebrow">EDMONTON, ALBERTA · BUILT BY THE TROOP</p><h1>LOCAL ROOTS.<br><span>APE ENERGY.</span></h1><p class="lead">A community-powered home for Aldergrove Ape. Memes, useful AI tools, and a growing ecosystem — all swinging together.</p><div class="actions"><a class="button primary" href="#ecosystem">EXPLORE THE ECOSYSTEM</a><a class="button ghost" href="#token">TOKEN DETAILS ↓</a></div><p class="fine">Community project. Crypto assets are volatile. Nothing here is investment advice.</p></div><div class="hero-art"><div class="orb"></div><div class="ape-mark">🦍</div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-stamp">ALDERGROVE<br><b>APE</b><small>APEGRV · YEG</small></div><div class="snow">✳　✦　❄　✧　✳</div></div></section>
-<section class="ticker"><span>♛ ALDERGROVE APE</span><span>✦ COMMUNITY FIRST</span><span>❄ EDMONTON BUILT</span><span>🦍 APE TOGETHER</span></section>
-<section id="ecosystem" class="section"><div class="section-head"><p class="eyebrow">THE NEXT CHAPTER</p><h2>MORE THAN A <span>MEME.</span></h2><p>Start with the community. Build useful things. Let the ecosystem earn its place.</p></div><div class="cards"><article class="feature"><div class="feature-icon">✧</div><p class="tag">01 / INTELLIGENCE</p><h3>APE AI</h3><p>A friendly ecosystem guide for project information, onboarding, community FAQs and ideas.</p><span class="status">PROTOTYPE READY</span></article><article class="feature"><div class="feature-icon">⌁</div><p class="tag">02 / COMMAND</p><h3>THE DECK</h3><p>A home base for verified token links, project updates, community resources and future metrics.</p><span class="status">FOUNDATION</span></article><article class="feature"><div class="feature-icon">♛</div><p class="tag">03 / COMMUNITY</p><h3>THE TROOP</h3><p>Memes, creative missions, community spotlights and transparent participation.</p><span class="status">IN DEVELOPMENT</span></article></div></section>
-<section id="terminal" class="section terminal-section"><div><p class="eyebrow">YOUR DIGITAL TROOPMATE</p><h2>ASK THE <span>APE.</span></h2><p class="lead">APE AI is currently a project-grounded local assistant. Live market data is displayed separately; a hosted AI provider can be connected later without exposing secrets in the browser.</p><div class="chips"><button data-prompt="What is APEGRV?">What is APEGRV?</button><button data-prompt="What is being built?">What's being built?</button><button data-prompt="Where can I verify token details?">Token verification</button></div></div><div class="chat"><div class="chat-head"><span class="live-dot"></span> APE AI <small>PROJECT GUIDE · LOCAL</small></div><div id="messages" class="messages"><div class="bubble ape">Yo, troop! 🦍 I'm the APEGRV prototype guide. Ask me about the project, ecosystem, or token verification.</div></div><form id="chat-form"><input id="chat-input" placeholder="Message the Ape..." autocomplete="off" aria-label="Message the Ape"><button aria-label="Send message">➤</button></form></div></section>
-<section id="token" class="section token-section"><div class="section-head"><p class="eyebrow">TRANSPARENCY FIRST</p><h2>THE <span>$APEGRV</span> TOKEN</h2><p>Only trust token details that match the official mint address published by the project.</p></div><div class="token-panel"><div><p class="tag">NETWORK</p><h3>Solana <span class="muted">· intended ecosystem</span></h3><p class="fine">Solana token mint supplied by the project owner. Verify independently before trading or connecting a wallet.</p></div><div class="address"><span class="tag">PROJECT-SUPPLIED MINT · VERIFY FIRST</span><strong class="mint-value">EEdmpR5928RziGhdbnp9r5sKBqke1L4gkY9UuHempump</strong><a class="explorer-link" href="https://solscan.io/token/EEdmpR5928RziGhdbnp9r5sKBqke1L4gkY9UuHempump" target="_blank" rel="noopener">VIEW ON SOLSCAN ↗</a><small>Supplied in chat; not independently confirmed as the official token. Never share your seed phrase.</small></div><a class="button ghost" href="#community">PROJECT LINKS ↓</a></div><div class="live-market" aria-live="polite"><div class="market-heading"><div><p class="tag">READ-ONLY MARKET SNAPSHOT</p><h3>THE DECK / LIVE DATA</h3></div><button id="refresh-market" class="refresh-button" type="button">↻ REFRESH</button></div><div class="market-grid"><div><span>USD PRICE</span><strong id="market-price">Loading…</strong></div><div><span>24H CHANGE</span><strong id="market-change">—</strong></div><div><span>LIQUIDITY</span><strong id="market-liquidity">—</strong></div><div><span>24H VOLUME</span><strong id="market-volume">—</strong></div><div><span>FDV</span><strong id="market-fdv">—</strong></div><div><span>PAIR</span><strong id="market-pair">—</strong></div></div><p id="market-status" class="market-status">Fetching public market data from DexScreener…</p><a id="market-source" class="explorer-link" href="https://dexscreener.com/solana/EEdmpR5928RziGhdbnp9r5sKBqke1L4gkY9UuHempump" target="_blank" rel="noopener">OPEN DEXSCREENER PAIRS ↗</a><p class="fine">Public third-party data can be delayed, incomplete, or spoofed. Confirm the mint and pool independently. Not an endorsement or trading signal.</p></div></section>
-<section id="studio" class="section"><div class="section-head"><p class="eyebrow">THE ALDERGROVE CREATIVE VAULT</p><h2>EXCLUSIVE <span>ART & ACCESS.</span></h2><p>Limited community art drops are planned. Each collectible may unlock defined digital experiences and member perks. Ownership does not represent company equity, token yield, profit share or a promise of financial return.</p></div><div class="cards"><article class="feature"><div class="feature-icon">✧</div><p class="tag">01 / COLLECT</p><h3>THE ART VAULT</h3><p>Original Aldergrove visual art, numbered editions, provenance and creator credits.</p><span class="status">DROP NOT YET CONFIGURED</span></article><article class="feature"><div class="feature-icon">♛</div><p class="tag">02 / ACCESS</p><h3>HOLDER PERKS</h3><p>Potential gated art rooms, community events, behind-the-scenes releases and voting on creative themes.</p><span class="status">PERKS TO BE DEFINED</span></article><article class="feature"><div class="feature-icon">◎</div><p class="tag">03 / PAYMENTS</p><h3>NON-CUSTODIAL CHECKOUT</h3><p>Planned wallet-signed SOL or USDC payments. No seed phrases, private keys or funds held by APE AI.</p><span class="status">TREASURY SETUP REQUIRED</span></article></div><p class="fine" style="text-align:center;margin-top:20px">No sale or mint is active. Prices, supply, treasury allocation, holder benefits and terms must be published before launch.</p></section>
-<section id="community" class="section community"><p class="eyebrow">APES TOGETHER STRONG</p><h2>HELP BUILD THE <span>TROOP.</span></h2><p>Bring ideas, make something funny, help newcomers, and keep project information transparent.</p><a class="button primary" href="https://github.com/earl96chalifoux-png/Aldergroveape" target="_blank" rel="noopener">VIEW THE SOURCE ON GITHUB ↗</a><p class="fine">Official social, chat and trading links will be added after they are verified by the project owner.</p></section></main><footer><span>♛ APEGRV</span><span>MADE FOR THE TROOP · EDMONTON, AB</span><span>© <span id="year"></span> ALDERGROVE APE</span></footer><script src="app.js"></script><script src="pwa.js"></script></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090714">
+<meta name="description" content="Aldergrove Ape (APEGRV) — Edmonton-born community project with a local project guide, token transparency panel and read-only live market snapshot.">
+<title>APEGRV | Aldergrove Ape</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/apegrv-icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apegrv-icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="APEGRV">
+</head>
+<body>
+<div class="grid-bg" aria-hidden="true"></div>
+
+<header class="topbar" data-testid="main-navbar">
+  <a class="brand" href="#top" data-testid="brand-link"><img src="assets/apegrv-icon.svg" alt="" width="34" height="34"><span>ALDERGROVE APE<small>$APEGRV</small></span></a>
+  <nav id="site-nav" class="nav" data-testid="mobile-nav-menu" aria-label="Main">
+    <a href="#ecosystem" data-testid="nav-link-ecosystem">Ecosystem</a>
+    <a href="#ai-chat" data-testid="nav-link-ai">AI Troop</a>
+    <a href="#token" data-testid="nav-link-token">Token</a>
+    <a href="#art-vault" data-testid="nav-link-art-vault">Art Vault</a>
+    <a href="#community" data-testid="nav-link-community">Community</a>
+  </nav>
+  <div class="topbar-actions">
+    <button id="install-app" class="btn btn-ghost btn-sm" type="button" hidden data-testid="pwa-install-prompt-button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg><span>Install app</span></button>
+    <a class="btn btn-primary btn-sm hide-mobile" href="#token" data-testid="nav-cta-mint-info">Mint info</a>
+    <button class="menu" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-nav" data-testid="mobile-nav-toggle"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero container" data-testid="hero-section">
+    <div class="hero-copy">
+      <p class="eyebrow" data-testid="hero-eyebrow"><span class="dot"></span>EDMONTON, ALBERTA · BUILT BY THE TROOP</p>
+      <h1 data-testid="hero-title">Local roots.<br><span class="hl">Ape energy.</span></h1>
+      <p class="lead">A community-powered home for Aldergrove Ape. Memes, useful AI tools and a growing ecosystem — all swinging together.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#token" data-testid="hero-cta-token-button">Token details</a>
+        <a class="btn btn-ghost" href="#ai-chat" data-testid="hero-cta-chat-button">Ask the Ape</a>
+      </div>
+      <p class="fine">Community project. Crypto assets are volatile. Nothing here is investment advice.</p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="hero-frame">
+        <img src="https://images.unsplash.com/photo-1647885504993-a69aa985ac1b?crop=entropy&cs=srgb&fm=jpg&q=80&w=900" alt="" loading="eager">
+        <span class="corner tl"></span><span class="corner br"></span>
+      </div>
+      <div class="hud-badge b1"><span>CHAIN</span><strong>SOLANA</strong></div>
+      <div class="hud-badge b2"><span>ORIGIN</span><strong>YEG · AB</strong></div>
+      <div class="hero-stamp">ALDERGROVE<b>APE</b><small>APEGRV · YEG</small></div>
+    </div>
+  </section>
+
+  <section class="ticker" data-testid="token-marquee-ticker" aria-label="Project highlights">
+    <div class="ticker-track">
+      <span>♛ ALDERGROVE APE</span><span>✦ COMMUNITY FIRST</span><span>❄ EDMONTON BUILT</span><span>◎ SOLANA</span><span>🦍 APE TOGETHER</span><span>✧ VERIFY BEFORE YOU TRUST</span>
+      <span aria-hidden="true">♛ ALDERGROVE APE</span><span aria-hidden="true">✦ COMMUNITY FIRST</span><span aria-hidden="true">❄ EDMONTON BUILT</span><span aria-hidden="true">◎ SOLANA</span><span aria-hidden="true">🦍 APE TOGETHER</span><span aria-hidden="true">✧ VERIFY BEFORE YOU TRUST</span>
+    </div>
+  </section>
+
+  <section id="ecosystem" class="section container" data-testid="ecosystem-section">
+    <div class="section-head">
+      <p class="eyebrow">THE NEXT CHAPTER</p>
+      <h2>More than a <span class="hl">meme.</span></h2>
+      <p>Start with the community. Build useful things. Let the ecosystem earn its place.</p>
+    </div>
+    <div class="bento">
+      <article class="card card-focal" data-testid="ecosystem-card-ai">
+        <p class="tag">01 / INTELLIGENCE</p><h3>APE AI</h3>
+        <p>A friendly ecosystem guide for project information, onboarding, community FAQs and ideas. Runs fully in your browser.</p>
+        <span class="badge">PROTOTYPE READY</span>
+        <a class="card-link" href="#ai-chat" data-testid="ecosystem-card-ai-link">Try it →</a>
+      </article>
+      <article class="card" data-testid="ecosystem-card-deck">
+        <p class="tag">02 / COMMAND</p><h3>THE DECK</h3>
+        <p>A home base for verified token links, project updates, community resources and future metrics.</p>
+        <span class="badge">FOUNDATION</span>
+      </article>
+      <article class="card" data-testid="ecosystem-card-troop">
+        <p class="tag">03 / COMMUNITY</p><h3>THE TROOP</h3>
+        <p>Memes, creative missions, community spotlights and transparent participation.</p>
+        <span class="badge">IN DEVELOPMENT</span>
+      </article>
+    </div>
+  </section>
+
+  <section id="ai-chat" class="section band" data-testid="faq-chat-section">
+    <div class="container split">
+      <div>
+        <p class="eyebrow">YOUR DIGITAL TROOPMATE</p>
+        <h2>Ask the <span class="hl">Ape.</span></h2>
+        <p class="lead">APE AI is a project-grounded local guide. It answers from built-in project information, works offline and never asks for wallets or keys.</p>
+        <div class="chips" data-testid="faq-prompt-chips">
+          <button type="button" data-prompt="What is APEGRV?" data-testid="faq-prompt-chip-what">What is APEGRV?</button>
+          <button type="button" data-prompt="What is being built?" data-testid="faq-prompt-chip-build">What's being built?</button>
+          <button type="button" data-prompt="Where can I verify token details?" data-testid="faq-prompt-chip-verify">Token verification</button>
+          <button type="button" data-prompt="Is there an NFT or art drop?" data-testid="faq-prompt-chip-art">Art Vault</button>
+          <button type="button" data-prompt="How do I join the troop?" data-testid="faq-prompt-chip-join">Join the troop</button>
+        </div>
+      </div>
+      <div class="chat">
+        <div class="chat-head">
+          <span><span class="live-dot"></span>APE AI</span>
+          <small data-testid="faq-chat-mode">PROJECT GUIDE · OFFLINE</small>
+          <button id="chat-clear" class="icon-btn" type="button" aria-label="Clear chat" data-testid="faq-chat-clear-button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m-8 0 1 13h8l1-13"/></svg></button>
+        </div>
+        <div id="messages" class="messages" data-testid="faq-chat-messages" aria-live="polite"></div>
+        <form id="chat-form" data-testid="faq-chat-form">
+          <span class="prompt">&gt;</span>
+          <input id="chat-input" placeholder="Message the Ape…" autocomplete="off" aria-label="Message the Ape" maxlength="300" data-testid="faq-chat-input">
+          <button type="submit" aria-label="Send message" data-testid="faq-chat-send-button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m0 0-6-6m6 6-6 6"/></svg></button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section id="token" class="section container" data-testid="token-section">
+    <div class="section-head">
+      <p class="eyebrow">TRANSPARENCY FIRST</p>
+      <h2>The <span class="hl">$APEGRV</span> token</h2>
+      <p>Only trust token details that match the official mint address published by the project.</p>
+    </div>
+    <div class="token-layout">
+      <div class="card mint-card">
+        <p class="tag">NETWORK</p>
+        <h3>Solana <span class="muted">· intended ecosystem</span></h3>
+        <p class="tag gold">PROJECT-SUPPLIED MINT · VERIFY FIRST</p>
+        <div class="mint-box">
+          <code id="mint-address" data-testid="token-mint-address">EEdmpR5928RziGhdbnp9r5sKBqke1L4gkY9UuHempump</code>
+          <button id="copy-mint" class="btn btn-ghost btn-sm" type="button" aria-label="Copy mint address" data-testid="token-copy-mint-button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy</span></button>
+        </div>
+        <a class="link" href="https://solscan.io/token/EEdmpR5928RziGhdbnp9r5sKBqke1L4gkY9UuHempump" target="_blank" rel="noopener" data-testid="token-solscan-link">View on Solscan ↗</a>
+        <p class="fine">Supplied by the project owner; not independently confirmed as the official token. Never share your seed phrase.</p>
+      </div>
+      <div class="card market" aria-live="polite" data-testid="dex-market-panel">
+        <div class="market-heading">
+          <div><p class="tag">READ-ONLY MARKET SNAPSHOT</p><h3>The Deck / live data</h3></div>
+          <button id="refresh-market" class="btn btn-ghost btn-sm" type="button" aria-label="Refresh market data" data-testid="dex-metrics-refresh-button"><svg class="spin-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg>Refresh</button>
+        </div>
+        <div class="market-grid">
+          <div><span>USD PRICE</span><strong id="market-price" data-testid="dex-metric-price">Loading…</strong></div>
+          <div><span>24H CHANGE</span><strong id="market-change" data-testid="dex-metric-24h-change">—</strong></div>
+          <div><span>LIQUIDITY</span><strong id="market-liquidity" data-testid="dex-metric-liquidity">—</strong></div>
+          <div><span>24H VOLUME</span><strong id="market-volume" data-testid="dex-metric-volume">—</strong></div>
+          <div><span>FDV</span><strong id="market-fdv" data-testid="dex-metric-fdv">—</strong></div>
+          <div><span>PAIR</span><strong id="market-pair" data-testid="dex-metric-pair">—</strong></div>
+        </div>
+        <p id="market-status" class="market-status" data-testid="dex-market-status">Fetching public market data from DexScreener…</p>
+        <a id="market-source" class="link" href="https://dexscreener.com/solana/EEdmpR5928RziGhdbnp9r5sKBqke1L4gkY9UuHempump" target="_blank" rel="noopener" data-testid="dex-source-link">Open on DexScreener ↗</a>
+        <p class="fine">Public third-party data can be delayed, incomplete or spoofed. Confirm the mint and pool independently. Not an endorsement or trading signal.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="art-vault" class="section band" data-testid="art-vault-section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">THE ALDERGROVE CREATIVE VAULT</p>
+        <h2>Exclusive <span class="hl">art &amp; access.</span></h2>
+        <p>Limited community art drops are planned. Each collectible may unlock defined digital experiences and member perks. Ownership does not represent company equity, token yield, profit share or a promise of financial return.</p>
+      </div>
+      <div class="roadmap">
+        <article class="card step" data-testid="art-vault-card-phase-1"><p class="tag">01 / COLLECT</p><h3>The Art Vault</h3><p>Original Aldergrove visual art, numbered editions, provenance and creator credits.</p><span class="badge warn">DROP NOT YET CONFIGURED</span></article>
+        <article class="card step" data-testid="art-vault-card-phase-2"><p class="tag">02 / ACCESS</p><h3>Holder perks</h3><p>Potential gated art rooms, community events, behind-the-scenes releases and voting on creative themes.</p><span class="badge warn">PERKS TO BE DEFINED</span></article>
+        <article class="card step" data-testid="art-vault-card-phase-3"><p class="tag">03 / PAYMENTS</p><h3>Non-custodial checkout</h3><p>Planned wallet-signed SOL or USDC payments. No seed phrases, private keys or funds held by APE AI.</p><span class="badge warn">TREASURY SETUP REQUIRED</span></article>
+      </div>
+      <p class="fine center" data-testid="art-vault-notice">No sale or mint is active. Prices, supply, treasury allocation, holder benefits and terms must be published before launch.</p>
+    </div>
+  </section>
+
+  <section id="community" class="section container community" data-testid="community-section">
+    <p class="eyebrow">APES TOGETHER STRONG</p>
+    <h2>Help build the <span class="hl">troop.</span></h2>
+    <p>Bring ideas, make something funny, help newcomers and keep project information transparent.</p>
+    <a class="btn btn-primary" href="https://github.com/earl96chalifoux-png/Aldergroveape" target="_blank" rel="noopener" data-testid="community-github-button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1.5-4-2-6-2.5m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>View the source on GitHub</a>
+    <p class="fine">Official social, chat and trading links will be added after they are verified by the project owner.</p>
+  </section>
+</main>
+
+<footer class="container" data-testid="site-footer">
+  <span class="foot-brand">♛ APEGRV</span>
+  <span>MADE FOR THE TROOP · EDMONTON, AB</span>
+  <span>© <span id="year" data-testid="footer-year"></span> ALDERGROVE APE</span>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite" data-testid="toast"></div>
+<script src="app.js"></script>
+<script src="pwa.js"></script>
+</body>
+</html>
