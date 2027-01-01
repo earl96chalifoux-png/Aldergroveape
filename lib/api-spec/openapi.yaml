@@ -10,6 +10,12 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: community
+    description: Public community chat
+  - name: commander
+    description: Passphrase-gated owner tools
+  - name: analytics
+    description: Privacy-preserving aggregate usage counts
 paths:
   /healthz:
     get:
@@ -24,7 +30,174 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /community/messages:
+    get:
+      operationId: listCommunityMessages
+      tags: [community]
+      summary: List recent public messages
+      responses:
+        "200":
+          description: Recent community messages
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CommunityMessageList"
+    post:
+      operationId: createCommunityMessage
+      tags: [community]
+      summary: Post a public community message
+      description: Requires a signed-in Clerk session. Messages are public and stored until removed.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateCommunityMessage"
+      responses:
+        "201":
+          description: Message created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CommunityMessageResult"
+  /community/messages/{messageId}:
+    delete:
+      operationId: deleteOwnCommunityMessage
+      tags: [community]
+      summary: Delete the signed-in user's own message
+      description: Requires a signed-in Clerk session and only deletes a message owned by that account.
+      parameters:
+        - $ref: "#/components/parameters/MessageId"
+      responses:
+        "204":
+          description: Message deleted
+  /usage/events:
+    post:
+      operationId: recordUsageEvent
+      tags: [analytics]
+      summary: Record one app view
+      description: Increments a daily aggregate only; it does not store an account, IP address, device identifier, or page path.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UsageEvent"
+      responses:
+        "204":
+          description: Aggregate updated
+  /commander/session:
+    get:
+      operationId: getCommanderSession
+      tags: [commander]
+      summary: Check owner session status
+      description: Requires a signed-in Clerk session.
+      responses:
+        "200":
+          description: Session status
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CommanderSession"
+    post:
+      operationId: createCommanderSession
+      tags: [commander]
+      summary: Open the owner-only tools
+      description: Requires a signed-in Clerk session and the passphrase configured in Replit Secrets.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CommanderLogin"
+      responses:
+        "200":
+          description: Owner session opened
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CommanderSession"
+    delete:
+      operationId: deleteCommanderSession
+      tags: [commander]
+      summary: Close the owner-only session
+      responses:
+        "204":
+          description: Owner session closed
+  /commander/usage:
+    get:
+      operationId: getCommanderUsage
+      tags: [commander]
+      summary: Read aggregate usage counts
+      description: Requires a signed-in Clerk session and an owner passphrase session. Returns daily totals without visitor identifiers.
+      parameters:
+        - name: days
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 7
+            maximum: 90
+            default: 30
+      responses:
+        "200":
+          description: Aggregate usage history
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UsageSummary"
+  /commander/messages:
+    get:
+      operationId: listCommanderMessages
+      tags: [commander]
+      summary: List recent public messages for moderation
+      description: Requires a signed-in Clerk session and an owner passphrase session.
+      responses:
+        "200":
+          description: Recent public messages
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CommunityMessageList"
+  /commander/messages/{messageId}:
+    delete:
+      operationId: deleteCommunityMessageAsOwner
+      tags: [commander]
+      summary: Remove a public message as owner
+      description: Requires a signed-in Clerk session and an owner passphrase session.
+      parameters:
+        - $ref: "#/components/parameters/MessageId"
+      responses:
+        "204":
+          description: Message deleted
+  /commander/chat:
+    post:
+      operationId: sendCommanderChatMessage
+      tags: [commander]
+      summary: Ask the private project guide
+      description: Requires a signed-in Clerk session and an owner passphrase session. Messages are not stored; this local guide does not call an external AI provider.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CommanderChatRequest"
+      responses:
+        "200":
+          description: Private guide response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CommanderChatResponse"
 components:
+  parameters:
+    MessageId:
+      name: messageId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
   schemas:
     HealthStatus:
       type: object
@@ -33,4 +206,116 @@ components:
           type: string
       required:
         - status
+    CommunityMessage:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        displayName:
+          type: string
+        body:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+        canDelete:
+          type: boolean
+          description: True only when the signed-in account owns this message.
+      required: [id, displayName, body, createdAt, canDelete]
+    CommunityMessageList:
+      type: object
+      properties:
+        messages:
+          type: array
+          items:
+            $ref: "#/components/schemas/CommunityMessage"
+      required: [messages]
+    CommunityMessageResult:
+      type: object
+      properties:
+        message:
+          $ref: "#/components/schemas/CommunityMessage"
+      required: [message]
+    CreateCommunityMessage:
+      type: object
+      properties:
+        displayName:
+          type: string
+          minLength: 2
+          maxLength: 24
+        body:
+          type: string
+          minLength: 1
+          maxLength: 500
+      required: [displayName, body]
+    UsageEvent:
+      type: object
+      properties:
+        event:
+          type: string
+          enum: [app_view, community_open]
+      required: [event]
+    UsageDay:
+      type: object
+      properties:
+        date:
+          type: string
+          format: date
+        appViews:
+          type: integer
+        communityOpens:
+          type: integer
+        communityPosts:
+          type: integer
+        ownerChatMessages:
+          type: integer
+      required: [date, appViews, communityOpens, communityPosts, ownerChatMessages]
+    UsageSummary:
+      type: object
+      properties:
+        days:
+          type: integer
+        records:
+          type: array
+          items:
+            $ref: "#/components/schemas/UsageDay"
+        totals:
+          $ref: "#/components/schemas/UsageDay"
+      required: [days, records, totals]
+    CommanderSession:
+      type: object
+      properties:
+        authenticated:
+          type: boolean
+        configured:
+          type: boolean
+        expiresAt:
+          type: string
+          format: date-time
+      required: [authenticated, configured]
+    CommanderLogin:
+      type: object
+      properties:
+        passphrase:
+          type: string
+          minLength: 1
+          maxLength: 256
+      required: [passphrase]
+    CommanderChatRequest:
+      type: object
+      properties:
+        message:
+          type: string
+          minLength: 1
+          maxLength: 1200
+      required: [message]
+    CommanderChatResponse:
+      type: object
+      properties:
+        answer:
+          type: string
+        stored:
+          type: boolean
+      required: [answer, stored]
 

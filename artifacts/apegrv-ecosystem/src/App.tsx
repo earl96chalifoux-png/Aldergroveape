@@ -16,12 +16,11 @@ import {
   UsersRound,
   X,
 } from 'lucide-react';
+import { Link } from 'wouter';
 
 const MINT = 'EEdmpR5928RziGhdbnp9r5sKBqke1L4gkY9UuHempump';
 const MINT_URL = `https://solscan.io/token/${MINT}`;
 const DEX_URL = `https://dexscreener.com/solana/${MINT}`;
-const WORKER_STORAGE_KEY = 'apegrv-worker-url';
-
 type Role = 'user' | 'assistant';
 type ChatMessage = { role: Role; content: string };
 type Pair = {
@@ -103,7 +102,7 @@ function preciseUsd(value: unknown) {
   return `$${number.toLocaleString('en-US', { maximumFractionDigits: 4 })}`;
 }
 
-function App() {
+function HomePage() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
@@ -112,24 +111,12 @@ function App() {
         'Welcome to the APEGRV project guide. Ask about the community, what is being built, or how to check the project-supplied mint.',
     },
   ]);
-  const [chatHistory, setChatHistory] = useState<ChatMessage[]>([]);
   const [chatInput, setChatInput] = useState('');
-  const [workerUrlInput, setWorkerUrlInput] = useState('');
-  const [workerUrl, setWorkerUrl] = useState('');
-  const [workerNote, setWorkerNote] = useState('');
   const [chatBusy, setChatBusy] = useState(false);
-  const [chatState, setChatState] = useState<'local' | 'worker' | 'fallback'>('local');
   const [toast, setToast] = useState('');
   const [marketStatus, setMarketStatus] = useState<MarketStatus>('loading');
   const [marketSnapshot, setMarketSnapshot] = useState<MarketSnapshot>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const savedUrl = window.localStorage.getItem(WORKER_STORAGE_KEY) ?? '';
-    setWorkerUrl(savedUrl);
-    setWorkerUrlInput(savedUrl);
-    setChatState(savedUrl ? 'worker' : 'local');
-  }, []);
 
   useEffect(() => {
     const isLocalPreview =
@@ -215,72 +202,13 @@ function App() {
     const question = (prompt ?? chatInput).trim();
     if (!question || chatBusy) return;
     const userMessage: ChatMessage = { role: 'user', content: question };
-    const nextHistory = [...chatHistory, userMessage];
-    setChatHistory(nextHistory);
     setMessages((current) => [...current, userMessage]);
     setChatInput('');
-    if (!workerUrl) {
-      setMessages((current) => [...current, { role: 'assistant', content: localAnswer(question) }]);
-      setChatState('local');
-      return;
-    }
     setChatBusy(true);
-    setWorkerNote('Sending the conversation to the configured Worker endpoint.');
-    try {
-      const controller = new AbortController();
-      const timeoutId = window.setTimeout(() => controller.abort(), 30000);
-      const response = await fetch(workerUrl, {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ messages: nextHistory.slice(-12) }),
-        signal: controller.signal,
-      });
-      window.clearTimeout(timeoutId);
-      const data: { reply?: unknown; error?: unknown } = await response.json().catch(() => ({}));
-      if (!response.ok) {
-        throw new Error(typeof data.error === 'string' ? data.error : `Worker returned HTTP ${response.status}.`);
-      }
-      if (typeof data.reply !== 'string' || !data.reply.trim()) {
-        throw new Error('Worker response did not include a reply.');
-      }
-      const answer: ChatMessage = { role: 'assistant', content: data.reply };
-      setMessages((current) => [...current, answer]);
-      setChatHistory([...nextHistory, answer]);
-      setChatState('worker');
-      setWorkerNote('Reply received from the configured Worker endpoint.');
-    } catch (error) {
-      const answer: ChatMessage = { role: 'assistant', content: localAnswer(question) };
-      setMessages((current) => [...current, answer]);
-      setChatState('fallback');
-      setWorkerNote(
-        `Worker request unavailable (${error instanceof Error ? error.message : 'request failed'}). Replied using the local project guide.`,
-      );
-    } finally {
+    window.setTimeout(() => {
+      setMessages((current) => [...current, { role: 'assistant', content: localAnswer(question) }]);
       setChatBusy(false);
-    }
-  }
-
-  function saveWorkerUrl(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const candidate = workerUrlInput.trim();
-    if (!candidate) {
-      window.localStorage.removeItem(WORKER_STORAGE_KEY);
-      setWorkerUrl('');
-      setChatState('local');
-      setWorkerNote('Worker URL removed. Chat is using the local project guide.');
-      return;
-    }
-    try {
-      const parsed = new URL(candidate);
-      if (parsed.protocol !== 'https:') throw new Error('Use an HTTPS Worker URL.');
-      window.localStorage.setItem(WORKER_STORAGE_KEY, parsed.toString());
-      setWorkerUrl(parsed.toString());
-      setWorkerUrlInput(parsed.toString());
-      setChatState('worker');
-      setWorkerNote('Worker URL saved in this browser. Chat will try that endpoint.');
-    } catch (error) {
-      setWorkerNote(error instanceof Error ? error.message : 'Enter a valid HTTPS URL.');
-    }
+    }, 180);
   }
 
   async function copyMint() {
@@ -292,12 +220,7 @@ function App() {
     }
   }
 
-  const statusLabel =
-    chatState === 'local'
-      ? 'LOCAL GUIDE'
-      : chatState === 'fallback'
-        ? 'LOCAL FALLBACK'
-        : 'WORKER URL CONFIGURED';
+  const statusLabel = 'LOCAL GUIDE';
 
   return (
     <div className="site-shell">
@@ -322,16 +245,17 @@ function App() {
             ['APE AI guide', '#terminal'],
             ['Token data', '#token'],
             ['Art Vault', '#studio'],
-            ['Community', '#community'],
+            ['Community room', '/community'],
+            ['Commander', '/commander'],
           ].map(([label, href]) => (
-            <a key={href} href={href} onClick={() => setMenuOpen(false)} data-testid={`link-nav-${href.slice(1)}`}>
+            <Link key={href} href={href} onClick={() => setMenuOpen(false)} data-testid={`link-nav-${href.replace(/[^a-z0-9]+/gi, '-').toLowerCase()}`}>
               {label}
-            </a>
+            </Link>
           ))}
         </nav>
-        <a className="nav-cta" href="#community" data-testid="link-community-cta">
-          COMMUNITY NOTES <ArrowUpRight size={14} />
-        </a>
+        <Link className="nav-cta" href="/community" data-testid="link-community-cta">
+          COMMUNITY ROOM <ArrowUpRight size={14} />
+        </Link>
       </header>
 
       <main id="top">
@@ -415,8 +339,7 @@ function App() {
               <p className="eyebrow">YOUR DIGITAL TROOPMATE</p>
               <h2>ASK THE <span>APE.</span></h2>
               <p className="lead">
-                APE AI is a project-grounded guide with a local FAQ fallback. A hosted Worker endpoint is
-                optional; live market data is displayed separately.
+                A project-grounded FAQ, answered right here in your browser. Your question and transcript stay on this page and are not sent to a provider.
               </p>
               <div className="prompt-list" aria-label="Suggested questions">
                 {[
@@ -470,32 +393,6 @@ function App() {
                   <Send size={17} />
                 </button>
               </form>
-              <details className="endpoint-settings">
-                <summary>OPTIONAL WORKER URL SETTINGS</summary>
-                <form className="endpoint-form" onSubmit={saveWorkerUrl}>
-                  <input
-                    type="url"
-                    inputMode="url"
-                    placeholder="https://your-worker.example.workers.dev"
-                    aria-label="Cloudflare Worker endpoint URL"
-                    value={workerUrlInput}
-                    onChange={(event) => setWorkerUrlInput(event.target.value)}
-                    data-testid="input-worker-url"
-                  />
-                  <button type="submit" data-testid="button-save-worker-url">SAVE URL</button>
-                  <button
-                    type="button"
-                    onClick={() => { setWorkerUrlInput(''); window.localStorage.removeItem(WORKER_STORAGE_KEY); setWorkerUrl(''); setChatState('local'); setWorkerNote('Worker URL removed. Chat is using the local project guide.'); }}
-                    data-testid="button-clear-worker-url"
-                  >
-                    USE LOCAL
-                  </button>
-                  <p className="endpoint-note">
-                    Saves only the endpoint URL in this browser. No provider keys belong here. With no URL, chat uses the local FAQ; a configured endpoint receives the {`{messages:[{role,content}]}`} request format.
-                    {workerNote && <><br /><span role="status" data-testid="status-worker-endpoint">{workerNote}</span></>}
-                  </p>
-                </form>
-              </details>
             </div>
           </div>
         </section>
@@ -639,4 +536,4 @@ function App() {
   );
 }
 
-export default App;
+export default HomePage;

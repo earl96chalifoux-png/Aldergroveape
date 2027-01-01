@@ -1,5 +1,15 @@
-const CACHE_NAME = 'apegrv-shell-v2';
-const APP_SHELL = ['./', './manifest.webmanifest', './assets/apegrv-icon.svg'];
+const CACHE_NAME = 'apegrv-shell-v4';
+const APP_SHELL = [
+  './',
+  './manifest.webmanifest',
+  './logo.svg',
+  './assets/apegrv-icon.svg',
+  './assets/apegrv-icon-180.png',
+  './assets/apegrv-icon-192.png',
+  './assets/apegrv-icon-512.png',
+  './assets/aldergrove-ape-winter-coin.webp',
+  './assets/aldergrove-snowy-community.webp',
+];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -30,6 +40,8 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
 
   if (request.method !== 'GET' || url.origin !== self.location.origin) return;
+  // Never cache API responses: owner session, usage, and moderation data stay network-only.
+  if (/\/api(?:\/|$)/.test(url.pathname)) return;
 
   if (request.mode === 'navigate') {
     event.respondWith(
